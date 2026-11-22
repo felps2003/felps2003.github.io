@@ -459,6 +459,13 @@ section.block{padding:110px 0;position:relative}
 .nope p{color:var(--muted);font-size:.95rem}
 @media (max-width:960px){.exgrid{grid-template-columns:minmax(0,1fr)}}
 
+/* foto */
+.me{display:flex;align-items:center;gap:18px;margin:18px 0 22px}
+.me img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:2px solid var(--accent);padding:3px;background:var(--bg);box-shadow:0 0 0 6px rgba(62,230,201,.08),0 14px 30px -12px rgba(62,230,201,.45)}
+.me b{display:block;font-family:var(--f-display);font-size:1.25rem}
+.me span{display:block;color:var(--muted);font-size:.92rem}
+.me .loc{font-family:var(--f-mono);font-size:.72rem;color:var(--accent);margin-top:4px}
+@media (max-width:520px){.me img{width:80px;height:80px}}
 /* ferramentas */
 .tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .tools div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
@@ -582,7 +589,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="wrap cred">
       <div class="rv">
         <span class="eyebrow">Quem constrói</span>
-        <p class="big" style="margin-top:16px">Sou Felype, cientista de dados e desenvolvedor. Trabalhei em <em>diversas instituições financeiras</em>, com foco em automação e inteligência artificial. Hoje uso essa experiência para ajudar <em>negócios de outros segmentos</em> a vender mais e trabalhar menos.</p>
+        <div class="me">
+          <img src="img/felype.jpg" alt="Foto de Felype Nunes" width="640" height="640">
+          <div><b>Felype Nunes</b><span>Cientista de Dados / Desenvolvedor</span><span class="loc">São Paulo · atendo todo o Brasil</span></div>
+        </div>
+        <p class="big">Trabalhei em <em>diversas instituições financeiras</em>, com foco em automação e inteligência artificial. Hoje uso essa experiência para ajudar <em>negócios de outros segmentos</em> a vender mais e trabalhar menos.</p>
         <p class="sub">Levo essa disciplina para empresas de todos os tamanhos: sites rápidos e bem estruturados para vender, automações que tiram horas de trabalho manual do seu time e agentes de IA que atendem com precisão e mostram a fonte de cada resposta.</p>
       </div>
       <div class="stats rv">
@@ -1039,7 +1050,7 @@ window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
       var el = en.target, end = +el.dataset.count, t0 = performance.now(), d = 1400;
       io.unobserve(el);
       (function step(now){
-        var p = Math.min((now - t0)/d, 1), e = 1 - Math.pow(1-p, 3);
+        var p = Math.max(0, Math.min((now - t0)/d, 1)), e = 1 - Math.pow(1-p, 3);
         el.textContent = fmt(Math.round(end*e), el);
         if (p < 1) requestAnimationFrame(step);
       })(t0);
