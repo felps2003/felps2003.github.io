@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patas &amp; Cia Pet Shop</title>
+<meta name="description" content="Site de exemplo criado por Felype Nunes. Marca fictícia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Pet shop fictício: laranja quente, roxo de apoio, cantos bem arredondados. */
+:root{
+  --bg:#fffaf5; --ink:#2b2236; --muted:#75697f; --line:#f1e4d6; --soft:#fff0e2;
+  --brand:#ff7a45; --brand-d:#e3561f; --plum:#5b3e8f; --wa:#1fae62;
+  --f-d:"Baloo 2",system-ui,sans-serif; --f-b:"Nunito",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-b);font-size:17px;line-height:1.6}
+a{color:inherit}
+button{font:inherit}
+h1,h2,h3{font-family:var(--f-d);margin:0;line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+p{margin:0}
+:focus-visible{outline:3px solid var(--plum);outline-offset:2px;border-radius:8px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+
+.demo-bar{position:sticky;top:0;z-index:100;background:#0b1220;color:#dbe6f5;font-family:system-ui,sans-serif;font-size:13px}
+.demo-bar .in{max-width:1140px;margin:0 auto;padding:8px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.demo-bar b{color:#3ee6c9}
+.demo-bar .acts{display:flex;gap:10px;flex-wrap:wrap}
+.demo-bar a{text-decoration:none;padding:6px 12px;border-radius:999px;border:1px solid #23324d;font-weight:600}
+.demo-bar .sm{display:none}
+@media (max-width:560px){.nav{top:48px}.demo-bar .lg{display:none}.demo-bar .sm{display:inline}.demo-bar .in{flex-wrap:nowrap;padding:7px 12px}.demo-bar .acts{flex-wrap:nowrap;gap:6px;width:100%;justify-content:space-between}.demo-bar a{white-space:nowrap}}
+.demo-bar a.cta{background:#3ee6c9;color:#04110f;border-color:#3ee6c9}
+
+.nav{position:sticky;top:37px;z-index:90;background:rgba(255,250,245,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:70px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--f-d);font-weight:800;font-size:1.45rem;color:var(--plum);text-decoration:none}
+.paw{width:34px;height:34px;border-radius:12px;background:var(--brand);display:grid;place-items:center}
+.paw svg{width:20px;height:20px;fill:#fff}
+.nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;font-weight:700;color:var(--muted)}
+.nav ul a:hover{color:var(--brand-d)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:999px;font-weight:800;border:0;cursor:pointer;text-decoration:none;transition:transform .2s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn.or{background:var(--brand);color:#fff;box-shadow:0 12px 26px -12px var(--brand)}
+.btn.pl{background:#fff;color:var(--plum);border:2px solid var(--plum)}
+.nav .btn{padding:10px 18px}
+
+.hero{padding:56px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+.tagl{display:inline-block;background:var(--soft);color:var(--brand-d);font-weight:800;padding:6px 14px;border-radius:999px;font-size:.88rem}
+.hero h1{font-size:clamp(2.6rem,5.6vw,4.4rem);margin:16px 0}
+.hero h1 span{color:var(--brand)}
+.hero p{color:var(--muted);font-size:1.15rem;max-width:30em}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.pet{position:relative;aspect-ratio:1;max-width:440px;width:100%;justify-self:center}
+.pet .bg{position:absolute;inset:4%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffd9bf,#ffb98f 60%,#ff9a64)}
+.pet svg.dog{position:absolute;left:14%;top:12%;width:72%}
+.bubble{position:absolute;background:#fff;border-radius:18px;padding:10px 14px;box-shadow:0 16px 34px -16px rgba(43,34,54,.4);font-weight:700;font-size:.9rem;animation:fl 5s ease-in-out infinite}
+.bubble.a{right:0;top:12%}.bubble.b{left:0;bottom:14%;animation-delay:-2.5s}
+.bubble small{display:block;font-weight:600;color:var(--muted);font-size:.75rem}
+@keyframes fl{50%{transform:translateY(-8px)}}
+
+section{padding:80px 0}
+.sh{text-align:center;max-width:620px;margin:0 auto 44px}
+.sh h2{font-size:clamp(2rem,4vw,2.8rem);margin-bottom:10px}
+.sh p{color:var(--muted)}
+.svcs{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.svc{background:#fff;border:2px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:8px;transition:transform .25s ease,border-color .25s ease}
+.svc:hover{transform:translateY(-4px);border-color:var(--brand)}
+.svc .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:1.6rem;background:var(--soft)}
+.svc h3{font-size:1.35rem}
+.svc p{color:var(--muted);font-size:.95rem}
+.svc .pr{margin-top:auto;font-weight:800;color:var(--plum)}
+.svc .pr small{font-weight:600;color:var(--muted)}
+
+.hours{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}
+.box{background:#fff;border:2px solid var(--line);border-radius:24px;padding:28px}
+.box h3{font-size:1.5rem;margin-bottom:14px}
+.box table{width:100%;border-collapse:collapse}
+.box td{padding:10px 0;border-bottom:1px dashed var(--line)}
+.box td:last-child{text-align:right;font-weight:700}
+.box.purple{background:var(--plum);color:#fff;border-color:var(--plum)}
+.box.purple p{opacity:.85;margin-bottom:18px}
+
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.q{background:#fff;border:2px solid var(--line);border-radius:24px;padding:24px}
+.q p{margin:10px 0 14px}
+.q .st{color:#f5a623;letter-spacing:2px}
+.q b{color:var(--plum)}
+
+footer{background:var(--plum);color:#e3d8f5;padding:44px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{color:#fff;font-family:var(--f-d);font-size:1.2rem}
+
+/* chat */
+.launcher{position:fixed;right:22px;bottom:22px;z-index:110;display:flex;align-items:center;gap:10px;padding:12px 18px 12px 12px;border-radius:999px;border:0;background:var(--plum);color:#fff;font-weight:800;cursor:pointer;box-shadow:0 18px 40px -14px rgba(91,62,143,.7)}
+.launcher i{width:36px;height:36px;border-radius:50%;background:var(--brand);display:grid;place-items:center;font-style:normal}
+.launcher::after{content:"";position:absolute;top:6px;left:38px;width:12px;height:12px;border-radius:50%;background:#4ade80;border:2px solid var(--plum)}
+.chat{position:fixed;right:22px;bottom:22px;z-index:120;padding:0;width:min(390px,calc(100% - 24px));height:min(600px,calc(100vh - 80px));background:#fff;border-radius:26px;box-shadow:0 30px 70px -20px rgba(43,34,54,.55);display:flex;flex-direction:column;overflow:hidden;animation:up .3s ease}
+@keyframes up{from{transform:translateY(20px)}}
+.chat header{background:var(--plum);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.chat header i{width:40px;height:40px;border-radius:50%;background:var(--brand);display:grid;place-items:center;font-style:normal;font-size:1.2rem}
+.chat header b{display:block;font-family:var(--f-d);font-size:1.1rem;line-height:1.1}
+.chat header small{opacity:.8;font-size:.78rem}
+.chat header button{margin-left:auto;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;cursor:pointer;font-size:1.2rem}
+.how{background:#f6f1fd;color:#4a3477;font-size:.8rem;padding:8px 14px;border-bottom:1px solid #eadff8}
+.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:#fffaf5}
+.m{max-width:85%;padding:10px 13px;border-radius:16px;font-size:.93rem;line-height:1.45;animation:up .25s ease}
+.m.me{align-self:flex-end;background:var(--brand);color:#fff;border-bottom-right-radius:5px}
+.m.bot{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:5px}
+.m .src{display:block;margin-top:6px;font-size:.72rem;color:var(--plum);font-weight:700}
+.m .hand{display:block;margin-top:6px;font-size:.72rem;color:#b3401b;font-weight:700}
+.typing{align-self:flex-start;background:#fff;border:1px solid var(--line);padding:10px 14px;border-radius:16px;display:flex;gap:4px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#c6b9d6;animation:bl 1s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes bl{50%{opacity:.3}}
+.quick{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;border-top:1px solid var(--line);background:#fff}
+.quick button{flex:none;padding:8px 12px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:.82rem;font-weight:700;color:var(--plum);cursor:pointer;white-space:nowrap}
+.quick button:hover{border-color:var(--plum)}
+.chat form{display:flex;gap:8px;padding:10px 12px 12px;background:#fff}
+.chat input{flex:1;padding:12px 14px;border-radius:999px;border:1.5px solid var(--line);font:inherit;font-size:.93rem}
+.chat input:focus{outline:2px solid var(--plum);outline-offset:0}
+.chat form button{width:46px;height:46px;border-radius:50%;border:0;background:var(--brand);color:#fff;cursor:pointer;display:grid;place-items:center}
+.chat form button svg{width:20px;height:20px}
+
+@media (max-width:900px){
+  .nav ul{display:none}
+  .hero .wrap,.hours{grid-template-columns:1fr}
+  .svcs{grid-template-columns:1fr 1fr}
+  .quotes{grid-template-columns:1fr}
+  section{padding:60px 0}
+}
+@media (max-width:560px){
+  .svcs{grid-template-columns:1fr}
+  .demo-bar .txt{display:none}
+  .nav .btn{display:none}
+  .chat{right:12px;bottom:12px;height:calc(100vh - 60px)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="demo-bar"><div class="in">
+  <span class="txt"><b>Site de exemplo</b> com atendente de IA · criado por Felype Nunes · marca fictícia</span>
+  <span class="acts"><a href="../index.html#exemplos">← Voltar ao portfólio</a><a class="cta" href="../index.html#quero-agente"><span class="lg">Quero um atendente assim</span><span class="sm">Quero um assim</span></a></span>
+</div></div>
+
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#inicio"><span class="paw"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="9" r="2.2"/><circle cx="10" cy="5.5" r="2.2"/><circle cx="14" cy="5.5" r="2.2"/><circle cx="18" cy="9" r="2.2"/><path d="M12 11c-3 0-6 4-6 6.5 0 2 1.6 2.5 3 2 1-.3 2-.8 3-.8s2 .5 3 .8c1.4.5 3 0 3-2C18 15 15 11 12 11z"/></svg></span>Patas &amp; Cia</a>
+  <ul><li><a href="#servicos">Serviços</a></li><li><a href="#horarios">Horários</a></li><li><a href="#depoimentos">Depoimentos</a></li></ul>
+  <button type="button" class="btn or" data-open>Falar com o atendente</button>
+</div></header>
+
+<main id="inicio">
+  <section class="hero"><div class="wrap">
+    <div>
+      <span class="tagl">Banho, tosa e carinho desde 2014</span>
+      <h1>Seu pet <span>cheiroso e feliz</span>, sem você esperar.</h1>
+      <p>Banho e tosa com hora marcada, leva e traz no bairro e atendimento 24 horas pelo nosso assistente virtual.</p>
+      <div class="ctas"><button type="button" class="btn or" data-open data-ask="Quero agendar um banho">Agendar banho</button><a class="btn pl" href="#servicos">Ver preços</a></div>
+    </div>
+    <div class="pet" aria-hidden="true">
+      <div class="bg"></div>
+      <svg class="dog" viewBox="0 0 200 200"><ellipse cx="100" cy="150" rx="58" ry="40" fill="#f6e3cf"/><circle cx="100" cy="92" r="52" fill="#f6e3cf"/><path d="M52 70c-18 6-22 40-6 52 8-8 12-30 6-52zM148 70c18 6 22 40 6 52-8-8-12-30-6-52z" fill="#a0673c"/><circle cx="82" cy="88" r="7" fill="#2b2236"/><circle cx="118" cy="88" r="7" fill="#2b2236"/><circle cx="84" cy="86" r="2" fill="#fff"/><circle cx="120" cy="86" r="2" fill="#fff"/><ellipse cx="100" cy="108" rx="10" ry="7" fill="#2b2236"/><path d="M90 120c6 7 14 7 20 0" stroke="#2b2236" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M100 124c0 8 10 10 10 2" fill="#ff7a8a"/><circle cx="66" cy="110" r="8" fill="#ffb3a0" opacity=".6"/><circle cx="134" cy="110" r="8" fill="#ffb3a0" opacity=".6"/></svg>
+      <div class="bubble a">🛁 Banho pronto!<small>Thor · 14:20</small></div>
+      <div class="bubble b">⭐ 4,9 no Google<small>612 avaliações</small></div>
+    </div>
+  </div></section>
+
+  <section id="servicos" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+    <div class="sh"><h2>Serviços e preços</h2><p>Valores para cães de porte pequeno. Pergunte ao atendente sobre outros portes.</p></div>
+    <div class="svcs">
+      <div class="svc"><span class="ic">🛁</span><h3>Banho</h3><p>Shampoo neutro, secagem e perfume suave.</p><span class="pr">R$ 55 <small>porte P</small></span></div>
+      <div class="svc"><span class="ic">✂️</span><h3>Banho e tosa</h3><p>Tosa higiênica ou na máquina, do seu jeito.</p><span class="pr">R$ 75 <small>porte P</small></span></div>
+      <div class="svc"><span class="ic">🚐</span><h3>Leva e traz</h3><p>Buscamos e devolvemos seu pet no bairro.</p><span class="pr">R$ 15 <small>até 3 km</small></span></div>
+      <div class="svc"><span class="ic">🦴</span><h3>Loja</h3><p>Ração, petiscos e acessórios com entrega.</p><span class="pr">Consulte <small>no atendente</small></span></div>
+    </div>
+  </div></section>
+
+  <section id="horarios"><div class="wrap hours">
+    <div class="box"><h3>Horários</h3><table><tr><td>Segunda a sexta</td><td>8h às 19h</td></tr><tr><td>Sábado</td><td>8h às 17h</td></tr><tr><td>Domingo</td><td>9h às 13h</td></tr></table><p style="color:var(--muted);margin-top:14px;font-size:.92rem">Rua dos Exemplos, 250 · Vila Mariana · São Paulo</p></div>
+    <div class="box purple"><h3>Dúvidas a qualquer hora</h3><p>Nosso assistente responde preços, horários e agenda banhos 24 horas. Se for algo de saúde, ele chama alguém da equipe.</p><button type="button" class="btn or" data-open>Conversar agora</button></div>
+  </div></section>
+
+  <section id="depoimentos" style="padding-top:0"><div class="wrap">
+    <div class="sh"><h2>Quem ama, recomenda</h2></div>
+    <div class="quotes">
+      <div class="q"><span class="st">★★★★★</span><p>"Agendei o banho às 23h pelo assistente e no dia seguinte estava tudo certo."</p><b>Renata, tutora da Mel</b></div>
+      <div class="q"><span class="st">★★★★★</span><p>"O Thor volta cheiroso e calmo. O leva e traz salvou minha rotina."</p><b>Diego, tutor do Thor</b></div>
+      <div class="q"><span class="st">★★★★★</span><p>"Perguntei sobre um remédio e o assistente me passou direto para a equipe. Gostei da honestidade."</p><b>Lúcia, tutora do Bento</b></div>
+    </div>
+  </div></section>
+</main>
+
+<footer><div class="wrap"><div><b>Patas &amp; Cia</b><br>Pet shop de bairro · marca fictícia</div><div>Site de demonstração criado por Felype Nunes</div></div></footer>
+
+<button type="button" class="launcher" id="launcher" data-open><i>🐾</i>Dúvidas? Fale comigo</button>
+<section class="chat" id="chat" hidden aria-label="Atendente virtual">
+  <header><i>🐾</i><div><b>Pipoca, atendente virtual</b><small>responde na hora · baseado nas regras da loja</small></div><button type="button" id="close" aria-label="Fechar conversa">×</button></header>
+  <div class="how">Teste à vontade: pergunte sobre preço, horário, vacina, endereço ou peça para agendar.</div>
+  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <div class="quick" id="quick"></div>
+  <form id="form"><label for="inp" style="position:absolute;left:-9999px">Sua mensagem</label><input id="inp" autocomplete="off" placeholder="Digite sua pergunta..."><button type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 20l18-8L3 4l2 7 9 1-9 1z"/></svg></button></form>
+</section>
+
+<script>
+function $(id){return document.getElementById(id)}
+var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var chat=$("chat"),msgs=$("msgs"),quick=$("quick"),started=false,flow=null,booking={};
+var SRC={preco:"Tabela de serviços 2026",hora:"Horários de funcionamento",vac:"Regras de atendimento, item 3",end:"Página Contato",leva:"Tabela de serviços 2026"};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function add(cls,html){var d=document.createElement("div");d.className=cls;d.innerHTML=html;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
+function setQuick(list){quick.innerHTML=list.map(function(q){return '<button type="button">'+esc(q)+'</button>'}).join("")}
+var DEF=["Quanto custa o banho?","Abrem domingo?","Quero agendar","Precisa de vacina?","Onde fica?"];
+function bot(text,src,hand,next){
+  var t=add("typing","<i></i><i></i><i></i>");
+  setTimeout(function(){t.remove();add("m bot",text+(src?'<span class="src">Fonte: '+src+'</span>':"")+(hand?'<span class="hand">↪ Encaminhado para a equipe</span>':""));setQuick(next||DEF)},reduce?0:800);
+}
+function norm(s){return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")}
+function answer(raw){
+  var s=norm(raw);
+  if(flow==="svc"){booking.svc=raw;flow="day";bot("Perfeito, <b>"+esc(raw)+"</b>. Qual dia fica melhor?",null,false,["Amanhã","Sábado","Domingo"]);return}
+  if(flow==="day"){booking.day=raw;flow="time";var opts=/dom/.test(s)?["9h","10h30","12h"]:["9h","11h","14h","16h30"];bot("Tenho estes horários livres para <b>"+esc(raw)+"</b>:",null,false,opts);return}
+  if(flow==="time"){booking.time=raw;flow="name";bot("Ótimo! Qual o nome do seu pet?",null,false,["Thor","Mel","Bento"]);return}
+  if(flow==="name"){flow=null;bot("Prontinho! ✅ <b>"+esc(booking.svc)+"</b> para <b>"+esc(raw)+"</b>, "+esc(booking.day.toLowerCase())+" às "+esc(booking.time)+".<br>Você receberá a confirmação por WhatsApp. Precisa de mais alguma coisa?","Agenda da loja");return}
+  if(/vomit|diarr|doente|sangu|remedio|medicamento|febre|machuc|nao come|veterin|dor\b|mancando|coceira forte/.test(s)){bot("Sinto muito pelo seu pet. Não posso orientar sobre saúde ou remédios. Já chamei alguém da equipe para falar com você, e se for urgente procure um veterinário agora.",null,true);return}
+  if(/agend|marcar|horario livre|reserv/.test(s)){flow="svc";bot("Vamos agendar! Qual serviço você quer?",null,false,["Banho","Banho e tosa"]);return}
+  if(/tosa/.test(s)){bot("Banho e tosa para porte pequeno custa <b>R$ 75</b>. Porte médio, R$ 95, e grande, R$ 120. Quer agendar?",SRC.preco,false,["Quero agendar","Abrem domingo?","Tem leva e traz?"]);return}
+  if(/banho|preco|valor|custa|quanto/.test(s)){bot("Banho para porte pequeno custa <b>R$ 55</b>. Porte médio, R$ 70, e grande, R$ 90. Com tosa higiênica, a partir de R$ 75.",SRC.preco,false,["Quero agendar","Tem leva e traz?","Precisa de vacina?"]);return}
+  if(/domingo|sabado|abre|aberto|fecha|horario|hora/.test(s)){bot("Abrimos de <b>segunda a sexta, das 8h às 19h</b>, sábado das 8h às 17h e <b>domingo das 9h às 13h</b>, só com hora marcada.",SRC.hora,false,["Quero agendar","Quanto custa o banho?"]);return}
+  if(/vacina|carteira|antirrab/.test(s)){bot("Sim. Pedimos a carteirinha com a <b>vacina V10 e antirrábica</b> em dia. Pode mostrar no dia ou mandar foto aqui.",SRC.vac);return}
+  if(/leva|busca|traz|buscar/.test(s)){bot("Temos leva e traz por <b>R$ 15</b> para endereços até 3 km da loja.",SRC.leva,false,["Quero agendar","Onde fica?"]);return}
+  if(/onde|endereco|fica|local|estacion/.test(s)){bot("Ficamos na <b>Rua dos Exemplos, 250, Vila Mariana</b>, em São Paulo.",SRC.end);return}
+  if(/^(oi|ola|bom dia|boa tarde|boa noite)/.test(s)){bot("Oi! 🐾 Posso ajudar com preços, horários, vacinas ou agendar um banho.");return}
+  if(/obrigad|valeu/.test(s)){bot("Imagina! Seu pet agradece. 🐶");return}
+  bot("Não encontrei essa informação nas regras da loja, então prefiro não inventar. Vou chamar alguém da equipe para te responder.",null,true);
+}
+function send(t){t=t.trim();if(!t)return;add("m me",esc(t));answer(t)}
+function open(ask){
+  chat.hidden=false;$("launcher").hidden=true;
+  if(!started){started=true;add("m bot","Oi! Sou a Pipoca, atendente virtual da Patas &amp; Cia. 🐾 Respondo com base nas informações da loja. Como posso ajudar?");setQuick(DEF)}
+  if(ask)send(ask);
+  $("inp").focus();
+}
+document.querySelectorAll("[data-open]").forEach(function(b){b.addEventListener("click",function(){open(b.getAttribute("data-ask"))})});
+$("close").onclick=function(){chat.hidden=true;$("launcher").hidden=false};
+quick.addEventListener("click",function(e){var b=e.target.closest("button");if(b)send(b.textContent)});
+$("form").addEventListener("submit",function(e){e.preventDefault();send($("inp").value);$("inp").value=""});
+setTimeout(function(){if(!started&&window.innerWidth>700)open()},1500);
+</script>
+</body>
+</html>

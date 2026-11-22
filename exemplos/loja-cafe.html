@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Café Serra Alta</title>
+<meta name="description" content="Loja de exemplo criada por Felype Nunes. Marca fictícia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Torrefação fictícia: papel creme, café torrado, verde-oliva de apoio. */
+:root{
+  --bg:#f8f3ec; --paper:#fffdf9; --ink:#2a1a10; --muted:#7a6656; --line:#eadfd2;
+  --brand:#5a3418; --brand-2:#a0703f; --olive:#5d6b3a; --ok:#1a7a48;
+  --f-d:"Fraunces",Georgia,serif; --f-b:"Karla",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-b);font-size:17px;line-height:1.6}
+a{color:inherit}
+h1,h2,h3{font-family:var(--f-d);margin:0;line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+p{margin:0}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--brand-2);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+
+.demo-bar{position:sticky;top:0;z-index:100;background:#0b1220;color:#dbe6f5;font-family:system-ui,sans-serif;font-size:13px}
+.demo-bar .in{max-width:1160px;margin:0 auto;padding:8px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.demo-bar b{color:#3ee6c9}
+.demo-bar .acts{display:flex;gap:10px;flex-wrap:wrap}
+.demo-bar a{text-decoration:none;padding:6px 12px;border-radius:999px;border:1px solid #23324d;font-weight:600}
+.demo-bar .sm{display:none}
+@media (max-width:560px){header.top{top:48px}.demo-bar .lg{display:none}.demo-bar .sm{display:inline}.demo-bar .in{flex-wrap:nowrap;padding:7px 12px}.demo-bar .acts{flex-wrap:nowrap;gap:6px;width:100%;justify-content:space-between}.demo-bar a{white-space:nowrap}}
+.demo-bar a.cta{background:#3ee6c9;color:#04110f;border-color:#3ee6c9}
+
+.ann{background:var(--brand);color:#f6e9da;text-align:center;font-size:.85rem;padding:7px 12px}
+header.top{position:sticky;top:37px;z-index:90;background:rgba(255,253,249,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:70px}
+.logo{font-family:var(--f-d);font-weight:700;font-size:1.35rem;color:var(--brand);text-decoration:none;background:none;border:0;cursor:pointer;padding:0}
+.logo small{display:block;font-family:var(--f-b);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--brand-2);font-weight:700}
+.menu{display:flex;gap:24px}
+.menu button{background:none;border:0;cursor:pointer;color:var(--muted);font-weight:700;padding:6px 0;border-bottom:2px solid transparent}
+.menu button[aria-current="page"]{color:var(--brand);border-bottom-color:var(--brand)}
+.cart-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:0;background:var(--brand);color:#fff;font-weight:700;cursor:pointer}
+.cart-btn svg{width:18px;height:18px}
+.cart-btn b{display:grid;place-items:center;min-width:22px;height:22px;border-radius:999px;background:#fff;color:var(--brand);font-size:.8rem;padding:0 6px}
+.cart-btn.bump{animation:bump .35s ease}
+@keyframes bump{50%{transform:scale(1.12)}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 24px;border-radius:999px;font-weight:700;border:0;cursor:pointer;text-decoration:none;transition:transform .2s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn.dark{background:var(--brand);color:#fff}
+.btn.line{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+/* home */
+.hero{padding:56px 0}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.hero small{font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--olive);font-size:.78rem}
+.hero h1{font-size:clamp(2.5rem,5.4vw,4.2rem);margin:14px 0 18px}
+.hero h1 em{color:var(--brand-2)}
+.hero p{color:var(--muted);font-size:1.12rem;max-width:28em}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.bag{position:relative;aspect-ratio:1;max-width:460px;justify-self:center;width:100%}
+.bag .circle{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e9cfae,#b8865a 60%,#7a4a26)}
+.bag .pack{position:absolute;left:28%;top:16%;width:44%;height:68%;border-radius:14px 14px 18px 18px;background:linear-gradient(160deg,#3b2414,#1e120a);box-shadow:0 30px 50px -20px rgba(0,0,0,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f2dfc6;text-align:center;padding:12px;transform:rotate(-6deg)}
+.bag .pack b{font-family:var(--f-d);font-size:1.3rem;line-height:1.1}
+.bag .pack span{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;margin-top:8px;color:#c79a6a}
+.bag .pack::before{content:"";position:absolute;top:-10px;left:8%;right:8%;height:18px;border-radius:6px;background:#2b1a0e}
+.bean{position:absolute;width:26px;height:36px;border-radius:50%;background:#4a2a14;animation:fall 6s ease-in-out infinite}
+.bean::after{content:"";position:absolute;left:48%;top:12%;bottom:12%;width:2px;background:#2a170a;border-radius:2px;transform:rotate(8deg)}
+.bean.b1{left:6%;top:18%}.bean.b2{right:8%;top:30%;animation-delay:-2s;transform:rotate(40deg)}.bean.b3{left:14%;bottom:10%;animation-delay:-4s}
+@keyframes fall{50%{transform:translateY(-12px) rotate(20deg)}}
+.perks{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:8px 0 64px}
+.perks div{background:var(--paper);padding:20px}
+.perks b{display:block}
+.perks span{color:var(--muted);font-size:.9rem}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+.sec-h h2{font-size:clamp(1.8rem,3.4vw,2.5rem)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.prod{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s ease,box-shadow .25s ease}
+.prod:hover{transform:translateY(-4px);box-shadow:0 24px 40px -26px rgba(90,52,24,.55)}
+.prod .pic{aspect-ratio:4/3;position:relative;cursor:pointer;border:0;padding:0;display:block;width:100%}
+.prod .pic span{position:absolute;left:12px;top:12px;background:#fff;color:var(--brand);font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:999px}
+.prod .body{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.prod h3{font-size:1.2rem}
+.prod .notes{color:var(--muted);font-size:.9rem}
+.prod .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px;gap:10px}
+.prod .price{font-weight:700;font-size:1.1rem}
+.add{padding:10px 16px;border-radius:999px;border:1.5px solid var(--brand);background:#fff;color:var(--brand);font-weight:700;cursor:pointer}
+.add:hover{background:var(--brand);color:#fff}
+.story{margin:72px 0;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;background:var(--brand);color:#f6e9da;border-radius:28px;padding:48px}
+.story h2{font-size:clamp(1.8rem,3.4vw,2.6rem);color:#fff}
+.story p{opacity:.85;margin-top:12px}
+.story .num{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.story .num div{background:rgba(255,255,255,.08);border-radius:16px;padding:18px}
+.story .num b{display:block;font-family:var(--f-d);font-size:2rem;color:#fff}
+
+/* catálogo */
+.page{padding:40px 0 72px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;align-items:center}
+.chip{padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-weight:700;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.filters select{margin-left:auto;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font:inherit}
+
+/* produto */
+.crumbs{background:none;border:0;cursor:pointer;color:var(--muted);font-weight:700;padding:0;margin-bottom:20px}
+.pdp{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+.pdp .big{aspect-ratio:1;border-radius:24px}
+.pdp h1{font-size:clamp(2rem,4vw,3rem);margin:8px 0 10px}
+.pdp .price{font-size:1.7rem;font-weight:700;margin:10px 0 18px}
+.pdp .desc{color:var(--muted)}
+.opt-l{font-weight:700;margin:22px 0 10px;display:block}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--paper)}
+.qty button{width:40px;height:44px;border:0;background:none;cursor:pointer;font-size:1.2rem;color:var(--brand)}
+.qty span{min-width:30px;text-align:center;font-weight:700}
+.buyrow{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:24px}
+.facts{margin-top:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.facts div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px}
+.facts small{display:block;color:var(--muted);font-size:.78rem}
+.facts b{font-size:.95rem}
+
+/* carrinho */
+.scrim{position:fixed;inset:0;background:rgba(42,26,16,.45);z-index:110}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--paper);z-index:120;display:flex;flex-direction:column;box-shadow:-20px 0 50px -20px rgba(0,0,0,.4);animation:slide .3s ease}
+@keyframes slide{from{transform:translateX(100%)}}
+.drawer header{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.drawer header h2{font-size:1.4rem}
+.x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:1.2rem}
+.items{flex:1;overflow:auto;padding:12px 20px;display:grid;gap:12px;align-content:start}
+.item{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.item .th{width:64px;height:64px;border-radius:12px}
+.item b{display:block;font-size:.95rem}
+.item small{color:var(--muted)}
+.item .qty button{width:32px;height:34px}
+.rm{background:none;border:0;color:var(--muted);cursor:pointer;font-size:.8rem;text-decoration:underline;padding:0;margin-top:4px}
+.empty{color:var(--muted);text-align:center;padding:40px 10px}
+.sum{padding:18px 20px;border-top:1px solid var(--line);display:grid;gap:10px;background:#fbf7f1}
+.sum .r{display:flex;justify-content:space-between}
+.sum .tot{font-size:1.15rem;font-weight:700}
+.cep{display:flex;gap:8px}
+.cep input{flex:1;padding:10px 12px;border-radius:10px;border:1px solid var(--line);font:inherit}
+.cep button{padding:10px 14px;border-radius:10px;border:1px solid var(--brand);background:#fff;color:var(--brand);font-weight:700;cursor:pointer}
+.bar{height:6px;border-radius:999px;background:#eadfd3;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);transition:width .4s ease}
+.hint{font-size:.85rem;color:var(--muted)}
+.hint.ok{color:var(--ok);font-weight:700}
+
+/* checkout */
+.co{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:start}
+.co form{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:28px;display:grid;gap:14px}
+.co h2{font-size:1.5rem}
+.co label{font-weight:700;font-size:.9rem;display:grid;gap:6px}
+.co input{padding:12px 14px;border-radius:12px;border:1px solid var(--line);font:inherit;background:#fff}
+.co .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.co .err{color:#b3401b;font-size:.85rem}
+.paynote{background:#f3ede4;border-radius:14px;padding:14px;font-size:.9rem;color:var(--muted)}
+.co aside{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:24px;display:grid;gap:10px}
+.done{text-align:center;max-width:560px;margin:40px auto;background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:44px 28px}
+.done .ck{width:72px;height:72px;border-radius:50%;background:#dff5e8;color:var(--ok);display:grid;place-items:center;font-size:2rem;margin:0 auto 18px;animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.1)}}
+.done h1{font-size:2.2rem;margin-bottom:10px}
+.done p{color:var(--muted)}
+.done .order{display:inline-block;margin:18px 0;font-family:ui-monospace,monospace;background:#f3ede4;padding:8px 14px;border-radius:10px}
+
+footer{background:#1e120a;color:#c9b39c;padding:44px 0;margin-top:40px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{color:#fff;font-family:var(--f-d)}
+
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:130;background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;box-shadow:0 18px 40px -18px rgba(0,0,0,.6)}
+
+@media (max-width:900px){
+  .menu{display:none}
+  .hero .wrap,.story,.pdp,.co{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr 1fr}
+  .perks{grid-template-columns:1fr 1fr}
+  .story{padding:28px}
+}
+@media (max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .demo-bar .txt{display:none}
+  .facts{grid-template-columns:1fr}
+  .co .two{grid-template-columns:1fr}
+  .filters select{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="demo-bar"><div class="in">
+  <span class="txt"><b>Loja de exemplo</b> criada por Felype Nunes · marca fictícia · nenhuma compra é real</span>
+  <span class="acts"><a href="../index.html#exemplos">← Voltar ao portfólio</a><a class="cta" href="../index.html#quero-loja"><span class="lg">Quero uma loja assim</span><span class="sm">Quero um assim</span></a></span>
+</div></div>
+
+<div class="ann">Frete grátis acima de R$ 150 · Torra feita toda semana</div>
+<header class="top"><div class="wrap">
+  <button type="button" class="logo" data-go="home">Café Serra Alta<small>Torrefação artesanal</small></button>
+  <nav class="menu" aria-label="Loja">
+    <button type="button" data-go="home" aria-current="page">Início</button>
+    <button type="button" data-go="shop">Loja</button>
+    <button type="button" data-go="shop" data-cat="Kits">Presentes</button>
+  </nav>
+  <button type="button" class="cart-btn" id="cart-btn" aria-label="Abrir carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20.5" r="1"/><circle cx="17" cy="20.5" r="1"/></svg>Carrinho <b id="cart-n">0</b></button>
+</div></header>
+
+<main id="app">
+  <!-- INÍCIO -->
+  <div id="v-home">
+    <section class="hero"><div class="wrap">
+      <div>
+        <small>Do pé de café à sua xícara</small>
+        <h1>Café especial, <em>torrado esta semana.</em></h1>
+        <p>Grãos selecionados da Serra da Mantiqueira, torrados em pequenos lotes e enviados fresquinhos para todo o Brasil.</p>
+        <div class="ctas"><button type="button" class="btn dark" data-go="shop">Ver os cafés</button><button type="button" class="btn line" data-go="shop" data-cat="Kits">Kits para presente</button></div>
+      </div>
+      <div class="bag" aria-hidden="true"><div class="circle"></div><div class="pack"><b>Serra<br>Alta</b><span>Catuaí amarelo</span></div><i class="bean b1"></i><i class="bean b2"></i><i class="bean b3"></i></div>
+    </div></section>
+    <div class="wrap">
+      <div class="perks">
+        <div><b>Torra semanal</b><span>Você recebe o café no auge</span></div>
+        <div><b>Frete grátis</b><span>Acima de R$ 150</span></div>
+        <div><b>Moagem do seu jeito</b><span>Grão, coado, espresso</span></div>
+        <div><b>Troca fácil</b><span>Em até 7 dias</span></div>
+      </div>
+      <div class="sec-h"><h2>Mais vendidos</h2><button type="button" class="btn line" data-go="shop">Ver todos</button></div>
+      <div class="grid" id="home-grid"></div>
+      <div class="story">
+        <div><h2>Uma família, três gerações de café</h2><p>Cuidamos do grão da colheita à torra. Por isso cada pacote traz a data da torra e a fazenda de origem.</p></div>
+        <div class="num"><div><b>1.250 m</b>de altitude</div><div><b>86 pts</b>na escala SCA</div><div><b>3</b>gerações</div><div><b>7 dias</b>da torra à sua casa</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOJA -->
+  <div id="v-shop" hidden><div class="wrap page">
+    <h1 style="font-size:clamp(2rem,4vw,3rem);margin-bottom:18px">Nossos cafés</h1>
+    <div class="filters" role="group" aria-label="Filtrar">
+      <button type="button" class="chip" data-cat="Todos" aria-pressed="true">Todos</button>
+      <button type="button" class="chip" data-cat="Grãos" aria-pressed="false">Em grãos</button>
+      <button type="button" class="chip" data-cat="Moído" aria-pressed="false">Moído</button>
+      <button type="button" class="chip" data-cat="Kits" aria-pressed="false">Kits</button>
+      <label class="sr" for="sort" style="position:absolute;left:-9999px">Ordenar</label>
+      <select id="sort"><option value="pop">Mais vendidos</option><option value="asc">Menor preço</option><option value="desc">Maior preço</option></select>
+    </div>
+    <div class="grid" id="shop-grid"></div>
+  </div></div>
+
+  <!-- PRODUTO -->
+  <div id="v-prod" hidden><div class="wrap page" id="prod-page"></div></div>
+
+  <!-- CHECKOUT -->
+  <div id="v-co" hidden><div class="wrap page">
+    <button type="button" class="crumbs" id="back-cart">← Voltar ao carrinho</button>
+    <div class="co">
+      <form id="co-form" novalidate>
+        <h2>Entrega</h2>
+        <label>Nome completo<input id="f-nome" autocomplete="name" required></label>
+        <label>E-mail<input id="f-email" type="email" autocomplete="email" required></label>
+        <div class="two"><label>CEP<input id="f-cep" inputmode="numeric" required></label><label>Número<input id="f-num" required></label></div>
+        <label>Endereço<input id="f-end" autocomplete="street-address" required></label>
+        <h2 style="margin-top:8px">Pagamento</h2>
+        <p class="paynote">Nesta demonstração não há pagamento. Na loja real, esta etapa usa o checkout seguro da plataforma escolhida pelo lojista.</p>
+        <p class="err" id="co-err" hidden>Preencha todos os campos para continuar.</p>
+        <button type="submit" class="btn dark">Concluir pedido de teste</button>
+      </form>
+      <aside id="co-sum"></aside>
+    </div>
+  </div></div>
+
+  <!-- CONFIRMADO -->
+  <div id="v-done" hidden><div class="wrap page">
+    <div class="done"><div class="ck">✓</div><h1>Pedido confirmado!</h1><p id="done-txt">Obrigado pela compra.</p><span class="order" id="done-n"></span><p>Na loja real, o cliente recebe e-mail de confirmação e acompanha a entrega, e o lojista vê o pedido no painel.</p><div style="margin-top:22px"><button type="button" class="btn dark" data-go="home">Voltar ao início</button></div></div>
+  </div></div>
+</main>
+
+<footer><div class="wrap"><div><b>Café Serra Alta</b><br>Torrefação artesanal · marca fictícia</div><div>Loja de demonstração criada por Felype Nunes</div></div></footer>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-label="Carrinho">
+  <header><h2>Seu carrinho</h2><button type="button" class="x" id="close" aria-label="Fechar carrinho">×</button></header>
+  <div class="items" id="items"></div>
+  <div class="sum" id="sum">
+    <div class="cep"><label for="cep" style="position:absolute;left:-9999px">CEP</label><input id="cep" inputmode="numeric" placeholder="Seu CEP para calcular o frete" maxlength="9"><button type="button" id="calc">Calcular</button></div>
+    <div class="bar"><i id="bar" style="width:0"></i></div>
+    <span class="hint" id="hint"></span>
+    <div class="r"><span>Subtotal</span><b id="s-sub">R$ 0,00</b></div>
+    <div class="r"><span>Frete</span><b id="s-frete">Informe o CEP</b></div>
+    <div class="r tot"><span>Total</span><span id="s-tot">R$ 0,00</span></div>
+    <button type="button" class="btn dark" id="go-co" disabled>Finalizar compra</button>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+var P=[
+ {id:1,n:"Catuaí Amarelo",c:"Grãos",p:42.9,pop:1,notes:"Chocolate ao leite, caramelo",bg:"linear-gradient(135deg,#c08552,#5a3418)",tag:"Mais vendido"},
+ {id:2,n:"Bourbon Vermelho",c:"Grãos",p:54.9,pop:3,notes:"Frutas vermelhas, mel",bg:"linear-gradient(135deg,#b4553a,#4a1f14)",tag:"Edição limitada"},
+ {id:3,n:"Blend da Casa",c:"Moído",p:34.9,pop:2,notes:"Encorpado, nozes tostadas",bg:"linear-gradient(135deg,#8a5a34,#3b2010)"},
+ {id:4,n:"Grão 1 kg",c:"Grãos",p:119,pop:4,notes:"Para quem toma todo dia",bg:"linear-gradient(135deg,#6e4a2c,#2a170a)",tag:"Econômico"},
+ {id:5,n:"Kit Presente com Caneca",c:"Kits",p:79.9,pop:5,notes:"Café 250 g e caneca de cerâmica",bg:"linear-gradient(135deg,#e4c7a5,#a0703f)",tag:"Presente"},
+ {id:6,n:"Kit Degustação",c:"Kits",p:98,pop:6,notes:"3 cafés de 100 g",bg:"linear-gradient(135deg,#9aa77a,#5d6b3a)"}
+];
+var cart={},frete=null,FREE=150,cat="Todos";
+function brl(v){return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}
+function $(id){return document.getElementById(id)}
+function card(x){return '<article class="prod"><button type="button" class="pic" data-prod="'+x.id+'" style="background:'+x.bg+'" aria-label="Ver '+x.n+'">'+(x.tag?'<span>'+x.tag+'</span>':'')+'</button><div class="body"><h3>'+x.n+'</h3><p class="notes">'+x.notes+'</p><div class="row"><span class="price">'+brl(x.p)+'</span><button type="button" class="add" data-add="'+x.id+'">Adicionar</button></div></div></article>'}
+function show(v){
+  ["home","shop","prod","co","done"].forEach(function(k){$("v-"+k).hidden=k!==v});
+  document.querySelectorAll(".menu [data-go]").forEach(function(b){b.toggleAttribute("aria-current",false)});
+  var m=document.querySelector('.menu [data-go="'+v+'"]'+(v==="shop"&&cat==="Kits"?'[data-cat="Kits"]':':not([data-cat])'));
+  if(m)m.setAttribute("aria-current","page");
+  window.scrollTo(0,0);
+}
+function renderShop(){
+  var l=P.filter(function(x){return cat==="Todos"||x.c===cat});
+  var s=$("sort").value;
+  l.sort(function(a,b){return s==="asc"?a.p-b.p:s==="desc"?b.p-a.p:a.pop-b.pop});
+  $("shop-grid").innerHTML=l.map(card).join("");
+  document.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed",String(c.dataset.cat===cat))});
+}
+function renderProd(id){
+  var x=P.find(function(p){return p.id===id}),q=1;
+  $("prod-page").innerHTML='<button type="button" class="crumbs" data-go="shop">← Voltar para a loja</button><div class="pdp"><div class="big" style="background:'+x.bg+'"></div><div><small style="color:var(--olive);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem">'+x.c+'</small><h1>'+x.n+'</h1><p class="desc">Notas de '+x.notes.toLowerCase()+'. Torrado em pequenos lotes e embalado com válvula para manter o frescor.</p><div class="price">'+brl(x.p)+'</div>'+(x.c!=="Kits"?'<span class="opt-l">Moagem</span><div class="filters" id="moag" style="margin:0"><button type="button" class="chip" aria-pressed="true">Em grãos</button><button type="button" class="chip" aria-pressed="false">Para coado</button><button type="button" class="chip" aria-pressed="false">Para espresso</button></div>':'')+'<span class="opt-l">Quantidade</span><div class="qty"><button type="button" id="q-m" aria-label="Diminuir">−</button><span id="q-v">1</span><button type="button" id="q-p" aria-label="Aumentar">+</button></div><div class="buyrow"><button type="button" class="btn dark" id="q-add">Adicionar ao carrinho</button></div><div class="facts"><div><small>Origem</small><b>Serra da Mantiqueira</b></div><div><small>Torra</small><b>Média</b></div><div><small>Entrega</small><b>3 a 7 dias úteis</b></div></div></div></div>';
+  $("q-m").onclick=function(){q=Math.max(1,q-1);$("q-v").textContent=q};
+  $("q-p").onclick=function(){q=Math.min(20,q+1);$("q-v").textContent=q};
+  $("q-add").onclick=function(){add(x.id,q);openCart()};
+  var mg=$("moag");if(mg)mg.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;mg.querySelectorAll("button").forEach(function(c){c.setAttribute("aria-pressed",String(c===b))})});
+  show("prod");
+}
+function totals(){var sub=0,n=0;Object.keys(cart).forEach(function(k){var x=P.find(function(p){return p.id==k});sub+=x.p*cart[k];n+=cart[k]});return{sub:Math.round(sub*100)/100,n:n}}
+function toast(t){var el=$("toast");el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){el.hidden=true},2000)}
+function add(id,q){cart[id]=(cart[id]||0)+(q||1);upd();var b=$("cart-btn");b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump");toast("Adicionado ao carrinho")}
+function upd(){
+  var t=totals();$("cart-n").textContent=t.n;
+  var keys=Object.keys(cart);
+  $("items").innerHTML=keys.length?keys.map(function(k){var x=P.find(function(p){return p.id==k});return '<div class="item"><div class="th" style="background:'+x.bg+'"></div><div><b>'+x.n+'</b><small>'+brl(x.p)+'</small><br><button type="button" class="rm" data-rm="'+k+'">Remover</button></div><div class="qty"><button type="button" data-dec="'+k+'" aria-label="Diminuir">−</button><span>'+cart[k]+'</span><button type="button" data-inc="'+k+'" aria-label="Aumentar">+</button></div></div>'}).join(""):'<p class="empty">Seu carrinho está vazio.<br>Que tal um café especial?</p>';
+  var f=t.sub===0?null:t.sub>=FREE?0:frete;
+  $("s-sub").textContent=brl(t.sub);
+  $("s-frete").textContent=t.sub===0?"—":f===0?"Grátis":f==null?"Informe o CEP":brl(f);
+  $("s-tot").textContent=brl(t.sub+(f||0));
+  $("bar").style.width=Math.min(t.sub/FREE*100,100)+"%";
+  var h=$("hint");h.className="hint"+(t.sub>=FREE?" ok":"");h.textContent=t.sub>=FREE?"Você ganhou frete grátis!":"Faltam "+brl(FREE-t.sub)+" para frete grátis";
+  $("go-co").disabled=t.n===0;
+}
+function openCart(){$("drawer").hidden=false;$("scrim").hidden=false;$("close").focus()}
+function closeCart(){$("drawer").hidden=true;$("scrim").hidden=true}
+function renderSum(){
+  var t=totals(),f=t.sub>=FREE?0:(frete==null?18.9:frete);
+  $("co-sum").innerHTML='<h2 style="font-size:1.3rem">Resumo</h2>'+Object.keys(cart).map(function(k){var x=P.find(function(p){return p.id==k});return '<div style="display:flex;justify-content:space-between;gap:10px"><span>'+cart[k]+'× '+x.n+'</span><b>'+brl(x.p*cart[k])+'</b></div>'}).join("")+'<hr style="border:0;border-top:1px solid var(--line);width:100%"><div style="display:flex;justify-content:space-between"><span>Frete</span><b>'+(f===0?"Grátis":brl(f))+'</b></div><div style="display:flex;justify-content:space-between;font-size:1.15rem;font-weight:700"><span>Total</span><span>'+brl(t.sub+f)+'</span></div>';
+}
+document.addEventListener("click",function(e){
+  var g=e.target.closest("[data-go]");
+  if(g){if(g.dataset.cat){cat=g.dataset.cat}else if(g.dataset.go==="shop"){cat="Todos"}if(g.dataset.go==="shop")renderShop();show(g.dataset.go);return}
+  var a=e.target.closest("[data-add]");if(a){add(+a.dataset.add);return}
+  var pr=e.target.closest("[data-prod]");if(pr){renderProd(+pr.dataset.prod);return}
+  var c=e.target.closest(".chip[data-cat]");if(c){cat=c.dataset.cat;renderShop();return}
+  var i=e.target.closest("[data-inc]");if(i){cart[i.dataset.inc]++;upd();return}
+  var d=e.target.closest("[data-dec]");if(d){if(--cart[d.dataset.dec]<=0)delete cart[d.dataset.dec];upd();return}
+  var r=e.target.closest("[data-rm]");if(r){delete cart[r.dataset.rm];upd();return}
+});
+$("sort").addEventListener("change",renderShop);
+$("cart-btn").addEventListener("click",openCart);
+$("close").addEventListener("click",closeCart);
+$("scrim").addEventListener("click",closeCart);
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeCart()});
+$("cep").addEventListener("input",function(){var v=this.value.replace(/\D/g,"").slice(0,8);this.value=v.length>5?v.slice(0,5)+"-"+v.slice(5):v});
+$("calc").addEventListener("click",function(){var v=$("cep").value.replace(/\D/g,"");if(v.length!==8){toast("Digite um CEP com 8 números");return}frete=v[0]<"4"?18.9:24.9;upd()});
+$("go-co").addEventListener("click",function(){closeCart();renderSum();show("co")});
+$("back-cart").addEventListener("click",function(){show("shop");openCart()});
+$("co-form").addEventListener("submit",function(e){
+  e.preventDefault();
+  var ok=["f-nome","f-email","f-cep","f-num","f-end"].every(function(id){return $(id).value.trim()});
+  $("co-err").hidden=ok;if(!ok)return;
+  $("done-txt").textContent="Obrigado, "+$("f-nome").value.trim().split(" ")[0]+"! Seu café será torrado e enviado em até 2 dias úteis.";
+  $("done-n").textContent="Pedido #SA"+Math.floor(10000+Math.random()*89999);
+  cart={};frete=null;upd();show("done");
+});
+$("home-grid").innerHTML=P.slice().sort(function(a,b){return a.pop-b.pop}).slice(0,3).map(card).join("");
+renderShop();upd();
+</script>
+</body>
+</html>

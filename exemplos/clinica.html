@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sorriso Vivo Odontologia</title>
+<meta name="description" content="Site de exemplo criado por Felype Nunes. Marca fictícia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Clínica fictícia: verde-água calmo, muito respiro, formas orgânicas. */
+:root{
+  --bg:#fbfdfd; --soft:#eef8f6; --ink:#12232b; --muted:#5b6b73; --line:#e2ecec;
+  --brand:#0b6a6e; --brand-2:#2bc4b0; --wa:#1fae62; --gold:#d88a00;
+  --f-d:"Outfit",system-ui,sans-serif; --f-b:"Nunito Sans",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-b);font-size:17px;line-height:1.6}
+a{color:inherit}
+img{max-width:100%}
+h1,h2,h3{font-family:var(--f-d);margin:0;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+p{margin:0}
+:focus-visible{outline:3px solid var(--brand-2);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+
+/* faixa de demonstração */
+.demo-bar{position:sticky;top:0;z-index:100;background:#0b1220;color:#dbe6f5;font-family:system-ui,sans-serif;font-size:13px}
+.demo-bar .in{max-width:1140px;margin:0 auto;padding:8px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.demo-bar b{color:#3ee6c9}
+.demo-bar .acts{display:flex;gap:10px;flex-wrap:wrap}
+.demo-bar a{text-decoration:none;padding:6px 12px;border-radius:999px;border:1px solid #23324d;font-weight:600}
+.demo-bar .sm{display:none}
+@media (max-width:560px){.nav{top:48px}.demo-bar .lg{display:none}.demo-bar .sm{display:inline}.demo-bar .in{flex-wrap:nowrap;padding:7px 12px}.demo-bar .acts{flex-wrap:nowrap;gap:6px;width:100%;justify-content:space-between}.demo-bar a{white-space:nowrap}}
+.demo-bar a.cta{background:#3ee6c9;color:#04110f;border-color:#3ee6c9}
+
+.nav{position:sticky;top:37px;z-index:90;background:rgba(251,253,253,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--f-d);font-weight:700;font-size:1.2rem;color:var(--brand);text-decoration:none}
+.logo i{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,var(--brand-2),var(--brand))}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem}
+.nav ul a:hover{color:var(--brand)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:999px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:700;transition:transform .2s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn.wa{background:var(--wa);color:#fff;box-shadow:0 12px 28px -12px var(--wa)}
+.btn.line{background:#fff;color:var(--brand);border:1.5px solid var(--brand)}
+.btn svg{width:18px;height:18px}
+.nav .btn{padding:10px 18px;font-size:.9rem}
+
+.hero{padding:64px 0 56px;background:radial-gradient(70% 90% at 100% 0%,#d9f4ef 0%,transparent 60%)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+.badge{display:inline-flex;gap:6px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.85rem;color:var(--muted);box-shadow:0 6px 18px -10px rgba(11,106,110,.35)}
+.badge b{color:var(--gold)}
+.hero h1{font-size:clamp(2.4rem,5vw,3.8rem);margin:20px 0 18px}
+.hero h1 em{font-style:normal;color:#0d8c86}
+.hero p.lead{font-size:1.15rem;color:var(--muted);max-width:30em}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero small.note{display:block;margin-top:14px;color:var(--muted)}
+.art{position:relative;min-height:380px}
+.blob{position:absolute;inset:4% 4% 4% 8%;border-radius:42% 58% 55% 45%/50% 42% 58% 50%;background:linear-gradient(150deg,#8fe0d4,#5aa7ff);animation:morph 10s ease-in-out infinite}
+@keyframes morph{50%{border-radius:58% 42% 45% 55%/42% 58% 42% 58%}}
+.smile{position:absolute;left:50%;top:50%;width:46%;transform:translate(-50%,-50%)}
+.fl{position:absolute;background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 18px 40px -18px rgba(18,35,43,.4);display:flex;gap:10px;align-items:center;font-size:.85rem;animation:float 6s ease-in-out infinite}
+.fl small{display:block;color:var(--muted);font-size:.75rem}
+.fl.a{left:0;top:10%}.fl.b{right:0;top:44%;animation-delay:-2s}.fl.c{left:6%;bottom:6%;animation-delay:-4s}
+.fl .av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#ffd6b8,#e59b6c)}
+.fl .ok{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#dff5e8;color:#1a7a48;font-weight:700}
+@keyframes float{50%{transform:translateY(-8px)}}
+
+.stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stats div{padding:26px 10px;text-align:center;border-right:1px solid var(--line)}
+.stats div:last-child{border-right:0}
+.stats strong{display:block;font-family:var(--f-d);font-size:2rem;color:var(--brand)}
+.stats span{color:var(--muted);font-size:.9rem}
+
+section{padding:88px 0}
+.sh{text-align:center;max-width:640px;margin:0 auto 48px}
+.sh small{color:#0d8c86;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem}
+.sh h2{font-size:clamp(1.9rem,3.6vw,2.7rem);margin:10px 0 12px}
+.sh p{color:var(--muted)}
+
+.treat{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 22px 40px -24px rgba(11,106,110,.45)}
+.card i{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--soft);margin-bottom:16px}
+.card svg{width:24px;height:24px;fill:none;stroke:var(--brand);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:1.25rem;margin-bottom:6px}
+.card p{color:var(--muted);font-size:.95rem}
+.card .more{display:inline-block;margin-top:14px;font-weight:700;color:var(--brand);font-size:.92rem;cursor:pointer;background:none;border:0;padding:0;font:inherit;font-weight:700}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{background:var(--soft);border-radius:20px;padding:28px;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--brand);color:#fff;font-family:var(--f-d);font-weight:700;margin-bottom:14px}
+.steps b{display:block;font-family:var(--f-d);font-size:1.2rem;margin-bottom:6px}
+.steps span{color:var(--muted)}
+
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.doc{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.doc .ph{height:190px;display:grid;place-items:center;font-family:var(--f-d);font-size:3rem;font-weight:700;color:#fff}
+.doc div.t{padding:20px}
+.doc b{display:block;font-family:var(--f-d);font-size:1.15rem}
+.doc span{color:var(--muted);font-size:.92rem}
+
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.q{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.q .st{color:var(--gold);letter-spacing:2px}
+.q p{color:#33444c}
+.q .who{display:flex;gap:10px;align-items:center;margin-top:auto}
+.q .who i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;color:#fff;background:var(--brand)}
+.q .who small{display:block;color:var(--muted)}
+
+.book{background:linear-gradient(135deg,#0b6a6e,#0d8c86);color:#fff;border-radius:28px;padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.book h2{font-size:clamp(1.8rem,3.4vw,2.5rem)}
+.book p{opacity:.85;margin-top:12px}
+.form{background:#fff;color:var(--ink);border-radius:20px;padding:24px;display:grid;gap:14px}
+.form label{font-weight:700;font-size:.9rem}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.opts button{font:inherit;font-size:.9rem;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.opts button[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.form input{font:inherit;width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);margin-top:8px}
+
+.faq{max-width:780px;margin:0 auto;display:grid;gap:10px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:4px 22px}
+.faq summary{cursor:pointer;list-style:none;padding:16px 0;font-weight:700;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--brand);font-size:1.4rem;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:var(--muted);padding-bottom:16px}
+
+.loc{display:grid;grid-template-columns:1fr 1.2fr;gap:32px;align-items:stretch}
+.loc .info{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;display:grid;gap:16px;align-content:start}
+.loc .info b{display:block;font-family:var(--f-d)}
+.loc .info span{color:var(--muted)}
+.map{border-radius:20px;min-height:300px;position:relative;overflow:hidden;background:
+  linear-gradient(90deg,transparent 48%,#fff 48% 52%,transparent 52%) 0 0/120px 120px,
+  linear-gradient(0deg,transparent 48%,#fff 48% 52%,transparent 52%) 0 0/120px 120px,
+  linear-gradient(135deg,#e3f1ee,#dbe9f7)}
+.pin{position:absolute;left:50%;top:46%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center}
+.pin b{background:var(--brand);color:#fff;padding:8px 14px;border-radius:12px;font-size:.85rem;white-space:nowrap}
+.pin i{width:16px;height:16px;background:var(--brand);transform:rotate(45deg);margin-top:-9px}
+.pin::after{content:"";width:60px;height:60px;border-radius:50%;background:rgba(11,106,110,.2);position:absolute;bottom:-38px;animation:ping 2s ease-out infinite}
+@keyframes ping{from{transform:scale(.4);opacity:1}to{transform:scale(1.6);opacity:0}}
+
+footer{background:#0f2329;color:#b9cdd1;padding:48px 0;margin-top:40px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{color:#fff;font-family:var(--f-d)}
+
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:80;width:60px;height:60px;border-radius:50%;background:var(--wa);color:#fff;border:0;display:grid;place-items:center;cursor:pointer;box-shadow:0 14px 30px -10px var(--wa);animation:bob 3s ease-in-out infinite}
+.wa-float svg{width:30px;height:30px}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:120;background:#0f2329;color:#fff;border-radius:16px;padding:16px 20px;max-width:min(520px,calc(100% - 32px));box-shadow:0 20px 50px -20px rgba(0,0,0,.6);font-size:.95rem}
+.toast b{color:#7fe3d3}
+.toast small{display:block;opacity:.7;margin-top:6px}
+
+@media (max-width:900px){
+  .nav ul{display:none}
+  .hero .wrap,.book,.loc{grid-template-columns:1fr}
+  .art{min-height:300px}
+  .treat,.team,.quotes,.steps{grid-template-columns:1fr 1fr}
+  .stats .wrap{grid-template-columns:1fr 1fr}
+  .stats div:nth-child(2){border-right:0}
+  .stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  section{padding:64px 0}
+  .book{padding:28px}
+}
+@media (max-width:560px){
+  .treat,.team,.quotes,.steps{grid-template-columns:1fr}
+  .demo-bar .txt{display:none}
+  .nav .btn{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="demo-bar"><div class="in">
+  <span class="txt"><b>Site de exemplo</b> criado por Felype Nunes · marca fictícia</span>
+  <span class="acts"><a href="../index.html#exemplos">← Voltar ao portfólio</a><a class="cta" href="../index.html#quero-landing"><span class="lg">Quero um site assim</span><span class="sm">Quero um assim</span></a></span>
+</div></div>
+
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#inicio"><i></i>Sorriso Vivo</a>
+  <ul>
+    <li><a href="#tratamentos">Tratamentos</a></li>
+    <li><a href="#equipe">Equipe</a></li>
+    <li><a href="#depoimentos">Depoimentos</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <a class="btn wa" href="#agendar">Agendar avaliação</a>
+</div></header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="badge"><b>★ 4,9</b> no Google · 380 avaliações</span>
+        <h1>Seu sorriso cuidado <em>sem pressa e sem dor.</em></h1>
+        <p class="lead">Odontologia completa em Santo André, com avaliação detalhada e plano de tratamento por escrito no mesmo dia.</p>
+        <div class="ctas">
+          <button type="button" class="btn wa" data-wa="Olá! Quero agendar uma avaliação."><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg>Agendar no WhatsApp</button>
+          <a class="btn line" href="#tratamentos">Ver tratamentos</a>
+        </div>
+        <small class="note">Resposta em poucos minutos, de segunda a sábado.</small>
+      </div>
+      <div class="art" aria-hidden="true">
+        <div class="blob"></div>
+        <svg class="smile" viewBox="0 0 120 120"><path d="M38 18c-14 0-19 14-17 28s7 30 11 52c1.5 7 9 7 10.5 0l4-18c1.5-6 15.5-6 17 0l4 18c1.5 7 9 7 10.5 0 4-22 9-38 11-52S96 18 82 18c-7 0-12 5-22 5S45 18 38 18z" fill="#fff" stroke="#0b6a6e" stroke-width="3"/><path d="M44 34c4-4 10-4 14 0" stroke="#2bc4b0" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+        <div class="fl a"><span class="av"></span><div><b>Dra. Ana Lima</b><small>Ortodontista · 12 anos</small></div></div>
+        <div class="fl b"><div><small>Próximo horário</small><b style="color:#0d8c86">Hoje, 16:30</b></div></div>
+        <div class="fl c"><span class="ok">✓</span><b>Sem fila de espera</b></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats"><div class="wrap">
+    <div><strong>12</strong><span>anos de clínica</span></div>
+    <div><strong>8 mil+</strong><span>pacientes atendidos</span></div>
+    <div><strong>4,9</strong><span>nota no Google</span></div>
+    <div><strong>Sáb.</strong><span>atendimento aos sábados</span></div>
+  </div></div>
+
+  <section id="tratamentos">
+    <div class="wrap">
+      <div class="sh"><small>Tratamentos</small><h2>Tudo para o seu sorriso em um só lugar</h2><p>Explicamos cada etapa antes de começar, com valores por escrito.</p></div>
+      <div class="treat">
+        <article class="card"><i><svg viewBox="0 0 24 24"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5L12 14.5 7.5 16.8l.9-5L4.8 8.3l5-.7z"/></svg></i><h3>Clareamento</h3><p>Dentes até 4 tons mais claros, com acompanhamento e sem sensibilidade exagerada.</p><button type="button" class="more" data-wa="Olá! Quero saber sobre clareamento.">Quero saber mais →</button></article>
+        <article class="card"><i><svg viewBox="0 0 24 24"><path d="M8 3c-3 0-4 3-3.5 6S6 15 7 20c.3 1.4 2 1.4 2.3 0l.9-4c.3-1.2 3.3-1.2 3.6 0l.9 4c.3 1.4 2 1.4 2.3 0 1-5 2-8 2.5-11S19 3 16 3c-1.5 0-2.5 1-4 1S9.5 3 8 3z"/></svg></i><h3>Implantes</h3><p>Planejamento digital em 3D para mais segurança e uma recuperação tranquila.</p><button type="button" class="more" data-wa="Olá! Quero saber sobre implantes.">Quero saber mais →</button></article>
+        <article class="card"><i><svg viewBox="0 0 24 24"><path d="M4 12h16M6 9v6M10 9v6M14 9v6M18 9v6"/></svg></i><h3>Ortodontia</h3><p>Aparelho fixo ou alinhador transparente, escolhido junto com você.</p><button type="button" class="more" data-wa="Olá! Quero saber sobre ortodontia.">Quero saber mais →</button></article>
+        <article class="card"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M9 12l2 2 4-4"/></svg></i><h3>Limpeza e prevenção</h3><p>Consulta de rotina, limpeza e orientação para evitar problemas futuros.</p><button type="button" class="more" data-wa="Olá! Quero agendar uma limpeza.">Quero saber mais →</button></article>
+        <article class="card"><i><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></i><h3>Odontopediatria</h3><p>Atendimento lúdico e paciente para as crianças perderem o medo de dentista.</p><button type="button" class="more" data-wa="Olá! Quero agendar para meu filho.">Quero saber mais →</button></article>
+        <article class="card"><i><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></i><h3>Lentes e facetas</h3><p>Sorriso harmônico com planejamento visual antes de qualquer procedimento.</p><button type="button" class="more" data-wa="Olá! Quero saber sobre lentes de contato dental.">Quero saber mais →</button></article>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sh"><small>Como funciona</small><h2>Da primeira mensagem ao sorriso novo</h2></div>
+      <ol class="steps">
+        <li><b>Você agenda</b><span>Pelo WhatsApp, em menos de um minuto, no horário que preferir.</span></li>
+        <li><b>Avaliação completa</b><span>Exame, fotos e conversa sobre o que você quer melhorar.</span></li>
+        <li><b>Plano por escrito</b><span>Etapas, prazos e valores claros antes de começar.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="equipe">
+    <div class="wrap">
+      <div class="sh"><small>Equipe</small><h2>Quem vai cuidar de você</h2></div>
+      <div class="team">
+        <div class="doc"><div class="ph" style="background:linear-gradient(135deg,#2bc4b0,#0b6a6e)">AL</div><div class="t"><b>Dra. Ana Lima</b><span>Ortodontia · 12 anos de experiência</span></div></div>
+        <div class="doc"><div class="ph" style="background:linear-gradient(135deg,#7fb5ff,#3a63c7)">RM</div><div class="t"><b>Dr. Rafael Moura</b><span>Implantes e cirurgia</span></div></div>
+        <div class="doc"><div class="ph" style="background:linear-gradient(135deg,#ffc89b,#e07a4a)">JS</div><div class="t"><b>Dra. Júlia Santos</b><span>Odontopediatria e prevenção</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="depoimentos" style="background:var(--soft)">
+    <div class="wrap">
+      <div class="sh"><small>Depoimentos</small><h2>Quem já sorri com a gente</h2></div>
+      <div class="quotes">
+        <div class="q"><span class="st">★★★★★</span><p>"Fui atendida no horário, sem dor nenhuma. Explicaram cada etapa antes de começar."</p><div class="who"><i>P</i><div><b>Paula R.</b><small>Clareamento</small></div></div></div>
+        <div class="q"><span class="st">★★★★★</span><p>"Tinha pavor de dentista e saí tranquilo. O plano por escrito me deu muita segurança."</p><div class="who"><i style="background:#3a63c7">M</i><div><b>Marcos T.</b><small>Implante</small></div></div></div>
+        <div class="q"><span class="st">★★★★★</span><p>"Minha filha pede para voltar! A Dra. Júlia tem uma paciência incrível."</p><div class="who"><i style="background:#e07a4a">C</i><div><b>Carla M.</b><small>Odontopediatria</small></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="agendar">
+    <div class="wrap">
+      <div class="book">
+        <div>
+          <h2>Agende sua avaliação em menos de um minuto</h2>
+          <p>Escolha o tratamento e o melhor período. A mensagem chega pronta para a nossa recepção.</p>
+        </div>
+        <form class="form" id="book" novalidate>
+          <div><label>Tratamento</label><div class="opts" id="o-trat"><button type="button" aria-pressed="true">Avaliação geral</button><button type="button" aria-pressed="false">Clareamento</button><button type="button" aria-pressed="false">Implantes</button><button type="button" aria-pressed="false">Ortodontia</button></div></div>
+          <div><label>Período</label><div class="opts" id="o-per"><button type="button" aria-pressed="false">Manhã</button><button type="button" aria-pressed="true">Tarde</button><button type="button" aria-pressed="false">Sábado</button></div></div>
+          <div><label for="nome">Seu nome</label><input id="nome" type="text" placeholder="Como podemos te chamar?" autocomplete="name"></div>
+          <button type="submit" class="btn wa" style="justify-content:center">Enviar pelo WhatsApp</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sh"><small>Dúvidas</small><h2>Perguntas frequentes</h2></div>
+      <div class="faq">
+        <details><summary>A avaliação tem custo?</summary><p>A primeira avaliação é gratuita e inclui exame clínico e fotos.</p></details>
+        <details><summary>Vocês atendem aos sábados?</summary><p>Sim, das 8h às 13h, com horário marcado.</p></details>
+        <details><summary>Quanto tempo dura o clareamento?</summary><p>O resultado costuma durar de 1 a 3 anos, dependendo dos hábitos de cada paciente.</p></details>
+        <details><summary>Tenho medo de dentista. E agora?</summary><p>Você não está sozinho. Explicamos tudo antes, vamos no seu ritmo e você pode pausar quando quiser.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato" style="padding-top:0">
+    <div class="wrap">
+      <div class="sh"><small>Onde estamos</small><h2>Fácil de chegar, com estacionamento</h2></div>
+      <div class="loc">
+        <div class="info">
+          <div><b>Endereço</b><span>Av. dos Exemplos, 1000 · Centro · Santo André, SP</span></div>
+          <div><b>Horários</b><span>Seg. a sex., 8h às 19h · Sáb., 8h às 13h</span></div>
+          <div><b>Contato</b><span>(11) 90000-0000 · WhatsApp</span></div>
+          <button type="button" class="btn wa" data-wa="Olá! Quero agendar uma avaliação." style="justify-content:center">Falar no WhatsApp</button>
+        </div>
+        <div class="map" role="img" aria-label="Mapa ilustrativo da localização"><div class="pin"><b>Sorriso Vivo</b><i></i></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><div><b>Sorriso Vivo Odontologia</b><br>Responsável técnico: Dra. Ana Lima · CRO-SP 00000</div><div>Marca fictícia · site de demonstração</div></div></footer>
+
+<button type="button" class="wa-float" data-wa="Olá! Vim pelo site e quero agendar." aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></button>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+var toast=document.getElementById("toast"),tt;
+function wa(msg){
+  toast.innerHTML='<b>Abriria o WhatsApp da clínica</b> com a mensagem:<br>"'+msg.replace(/[<>&]/g,"")+'"<small>Neste exemplo nada é enviado. No site real, a recepção recebe a mensagem pronta.</small>';
+  toast.hidden=false;clearTimeout(tt);tt=setTimeout(function(){toast.hidden=true},4200);
+}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-wa]");if(b)wa(b.getAttribute("data-wa"));});
+function pick(id){var g=document.getElementById(id);g.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;g.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});});}
+pick("o-trat");pick("o-per");
+function sel(id){var b=document.querySelector("#"+id+' [aria-pressed="true"]');return b?b.textContent:"";}
+document.getElementById("book").addEventListener("submit",function(e){
+  e.preventDefault();
+  var n=document.getElementById("nome").value.trim();
+  wa("Olá! "+(n?"Sou "+n+". ":"")+"Quero agendar: "+sel("o-trat")+", período: "+sel("o-per")+".");
+});
+</script>
+</body>
+</html>

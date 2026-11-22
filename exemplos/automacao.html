@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nova Rota · Painel de automação</title>
+<meta name="description" content="Painel de exemplo criado por Felype Nunes. Empresa fictícia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Distribuidora fictícia: painel claro de operação, azul-cobalto com laranja de alerta. */
+:root{
+  --bg:#f3f5f9; --panel:#fff; --ink:#151b2b; --muted:#667085; --line:#e4e8f0;
+  --brand:#2447d6; --brand-soft:#e9eeff; --ok:#12805c; --ok-soft:#e3f6ee; --warn:#c2410c; --warn-soft:#fff1e8;
+  --f:"Plus Jakarta Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:15px;line-height:1.55}
+button{font:inherit}
+h1,h2,h3{margin:0;line-height:1.2;letter-spacing:-.01em}
+p{margin:0}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:6px}
+
+.demo-bar{position:sticky;top:0;z-index:100;background:#0b1220;color:#dbe6f5;font-family:system-ui,sans-serif;font-size:13px}
+.demo-bar .in{padding:8px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.demo-bar b{color:#3ee6c9}
+.demo-bar .acts{display:flex;gap:10px;flex-wrap:wrap}
+.demo-bar a{text-decoration:none;color:inherit;padding:6px 12px;border-radius:999px;border:1px solid #23324d;font-weight:600}
+.demo-bar .sm{display:none}
+@media (max-width:560px){.side{top:48px!important}.demo-bar .lg{display:none}.demo-bar .sm{display:inline}.demo-bar .in{flex-wrap:nowrap;padding:7px 12px}.demo-bar .acts{flex-wrap:nowrap;gap:6px;width:100%;justify-content:space-between}.demo-bar a{white-space:nowrap}}
+.demo-bar a.cta{background:#3ee6c9;color:#04110f;border-color:#3ee6c9}
+
+.explain{background:var(--brand);color:#fff;padding:14px 22px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.explain p{flex:1;min-width:240px;font-size:.95rem}
+.explain b{font-weight:800}
+.explain button{background:#fff;color:var(--brand);border:0;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer}
+
+.app{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 37px)}
+.side{background:#101828;color:#c8d0e0;padding:22px 16px;display:flex;flex-direction:column;gap:6px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:#fff;font-size:1.05rem;margin:0 8px 22px}
+.brand i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#5b7cff,#2447d6);display:grid;place-items:center;font-style:normal;font-size:.75rem}
+.side button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;border-radius:10px;border:0;background:transparent;color:inherit;cursor:pointer;font-weight:600}
+.side button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.side button[aria-current="page"]{background:#1d2939;color:#fff}
+.side button:hover{color:#fff}
+.side .count{margin-left:auto;background:var(--warn);color:#fff;border-radius:999px;font-size:.72rem;padding:1px 8px}
+.side .foot{margin-top:auto;font-size:.78rem;color:#8590a6;padding:10px 12px}
+
+main{padding:26px 28px 48px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.top h1{font-size:1.6rem}
+.top p{color:var(--muted)}
+.run{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;border:0;background:var(--brand);color:#fff;font-weight:700;cursor:pointer;box-shadow:0 10px 24px -12px var(--brand)}
+.run:disabled{opacity:.6;cursor:progress}
+.run svg{width:16px;height:16px}
+
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.kpi small{color:var(--muted);font-weight:600}
+.kpi b{display:block;font-size:1.8rem;font-weight:800;font-variant-numeric:tabular-nums;margin-top:4px}
+.kpi span{font-size:.82rem;color:var(--muted)}
+.kpi .up{color:var(--ok);font-weight:700}
+.kpi.warn b{color:var(--warn)}
+
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.panel h2{font-size:1.05rem;margin-bottom:4px}
+.panel .sub{color:var(--muted);font-size:.88rem;margin-bottom:14px}
+
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.flow li{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;transition:background .3s ease,border-color .3s ease}
+.flow .n{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--bg);font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.flow b{display:block}
+.flow small{color:var(--muted)}
+.flow .st{font-family:var(--mono);font-size:.75rem;color:var(--muted)}
+.flow li.on{border-color:var(--brand);background:var(--brand-soft)}
+.flow li.on .n{background:var(--brand);color:#fff}
+.flow li.on .st{color:var(--brand)}
+.flow li.done{border-color:#b7e4d0;background:var(--ok-soft)}
+.flow li.done .n{background:var(--ok);color:#fff}
+.flow li.done .st{color:var(--ok)}
+.log{margin-top:14px;background:#0f172a;color:#cbd5e1;border-radius:12px;padding:12px 14px;font-family:var(--mono);font-size:.78rem;min-height:110px;max-height:170px;overflow:auto}
+.log div{white-space:pre-wrap}
+.log .t{color:#64748b}
+.log .g{color:#4ade80}
+.log .y{color:#fbbf24}
+
+.mail{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.mail .h{background:#f8fafc;padding:12px 14px;border-bottom:1px solid var(--line);font-size:.85rem}
+.mail .h b{display:block;font-size:.95rem}
+.mail .h span{color:var(--muted)}
+.mail .b{padding:14px;display:grid;gap:10px;font-size:.92rem}
+.pill{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:999px}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.mail .row{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:10px;background:#f8fafc}
+.mail .row.w{background:var(--warn-soft)}
+.fresh{animation:flash 1.2s ease}
+@keyframes flash{0%{box-shadow:0 0 0 3px var(--ok)}100%{box-shadow:0 0 0 0 transparent}}
+
+.chart{display:flex;align-items:flex-end;gap:10px;height:150px;padding-top:10px;border-bottom:1px solid var(--line)}
+.chart div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.chart i{display:block;width:100%;max-width:38px;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#5b7cff,#2447d6)}
+.chart span{font-size:.72rem;color:var(--muted)}
+.chart em{font-style:normal;font-size:.72rem;font-weight:700;font-variant-numeric:tabular-nums}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.compare div{border-radius:12px;padding:14px;border:1px solid var(--line)}
+.compare small{display:block;color:var(--muted)}
+.compare b{font-size:1.3rem;font-weight:800}
+.compare .after{background:var(--ok-soft);border-color:#b7e4d0}
+.compare .after b{color:var(--ok)}
+
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--muted);font-weight:600;font-size:.8rem}
+td{font-variant-numeric:tabular-nums}
+.tbl{overflow-x:auto}
+
+.alerts{display:grid;gap:10px}
+.alert{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:14px;border-radius:12px;border:1px solid #fed7aa;background:var(--warn-soft)}
+.alert .ic{width:36px;height:36px;border-radius:10px;background:#fff;display:grid;place-items:center;color:var(--warn);font-weight:800}
+.alert b{display:block}
+.alert small{color:var(--muted)}
+.alert button{border:1px solid var(--warn);background:#fff;color:var(--warn);border-radius:999px;padding:7px 12px;font-weight:700;cursor:pointer}
+.alert.ok{border-color:#b7e4d0;background:var(--ok-soft)}
+.alert.ok .ic{color:var(--ok)}
+
+.rules{display:grid;gap:12px}
+.rule{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px;border:1px solid var(--line);border-radius:12px}
+.rule small{display:block;color:var(--muted)}
+.sw{position:relative;width:46px;height:26px;border-radius:999px;border:0;background:#cbd5e1;cursor:pointer;flex:none}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s ease}
+.sw[aria-checked="true"]{background:var(--ok)}
+.sw[aria-checked="true"]::after{transform:translateX(20px)}
+.rule input{width:80px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);font:inherit;text-align:center}
+
+@media (max-width:1000px){
+  .app{grid-template-columns:1fr}
+  .side{flex-direction:row;flex-wrap:wrap;padding:12px;gap:4px;position:sticky;top:37px;z-index:50}
+  .side .brand,.side .foot{display:none}
+  .side button{width:auto}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cols{grid-template-columns:minmax(0,1fr)}
+  main{padding:20px 16px 40px}
+}
+@media (max-width:560px){.demo-bar .txt{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="demo-bar"><div class="in">
+  <span class="txt"><b>Painel de exemplo</b> criado por Felype Nunes · empresa e números fictícios</span>
+  <span class="acts"><a href="../index.html#exemplos">← Voltar ao portfólio</a><a class="cta" href="../index.html#quero-automacao"><span class="lg">Quero uma automação assim</span><span class="sm">Quero um assim</span></a></span>
+</div></div>
+
+<div class="explain" id="explain">
+  <p><b>Como ler este exemplo:</b> a distribuidora perdia 1 hora por dia juntando planilhas para saber o que vendeu e o que está acabando. Agora um robô faz isso sozinho às 7h. Clique em <b>Rodar agora</b> para ver o robô trabalhando.</p>
+  <button type="button" id="hide-ex">Entendi</button>
+</div>
+
+<div class="app">
+  <nav class="side" aria-label="Painel">
+    <div class="brand"><i>NR</i>Nova Rota</div>
+    <button type="button" data-v="painel" aria-current="page"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Painel</button>
+    <button type="button" data-v="exec"><svg viewBox="0 0 24 24"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg>Execuções</button>
+    <button type="button" data-v="alertas"><svg viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg>Alertas <span class="count" id="a-count">2</span></button>
+    <button type="button" data-v="regras"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Regras</button>
+    <div class="foot">Próxima execução<br><b style="color:#fff">amanhã, 07:00</b></div>
+  </nav>
+
+  <main>
+    <!-- PAINEL -->
+    <div id="v-painel">
+      <div class="top">
+        <div><h1>Bom dia, Roberto</h1><p>Resumo automático da operação, atualizado todo dia às 7h.</p></div>
+        <button type="button" class="run" id="run"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Rodar agora</button>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><small>Pedidos ontem</small><b>128</b><span><span class="up">+12%</span> vs. média da semana</span></div>
+        <div class="kpi warn"><small>Itens em alerta</small><b id="k-alert">2</b><span>estoque abaixo do mínimo</span></div>
+        <div class="kpi"><small>Horas poupadas no mês</small><b>22 h</b><span>do time de compras</span></div>
+        <div class="kpi"><small>Execuções sem falha</small><b>30/30</b><span>últimos 30 dias</span></div>
+      </div>
+      <div class="cols">
+        <section class="panel">
+          <h2>O que o robô faz</h2>
+          <p class="sub">Quatro etapas, sem ninguém do time precisar parar o trabalho.</p>
+          <ol class="flow" id="flow">
+            <li><span class="n">1</span><div><b>Lê as planilhas</b><small>vendas, estoque e pedidos</small></div><span class="st">aguardando</span></li>
+            <li><span class="n">2</span><div><b>Cruza as informações</b><small>o que vendeu e o que está acabando</small></div><span class="st">aguardando</span></li>
+            <li><span class="n">3</span><div><b>Aplica as regras</b><small>abaixo de 10 unidades vira alerta</small></div><span class="st">aguardando</span></li>
+            <li><span class="n">4</span><div><b>Envia o resumo</b><small>e-mail para o gestor</small></div><span class="st">aguardando</span></li>
+          </ol>
+          <div class="log" id="log" aria-live="polite"><div class="t">Clique em "Rodar agora" para ver o registro da execução.</div></div>
+        </section>
+        <section class="panel">
+          <h2>E-mail que chega todo dia</h2>
+          <p class="sub">É isso que o gestor lê no celular, antes do café.</p>
+          <div class="mail" id="mail">
+            <div class="h"><b>Resumo do dia · Distribuidora Nova Rota</b><span>robo@novarota.com.br · <span id="m-time">hoje, 07:00</span></span></div>
+            <div class="b">
+              <div class="row"><span>Vendas de ontem</span><b>128 pedidos <span class="pill ok">+12%</span></b></div>
+              <div class="row w"><span>Água mineral 500 ml</span><b>8 un. <span class="pill warn">repor</span></b></div>
+              <div class="row w"><span>Suco de uva 1 L</span><b>6 un. <span class="pill warn">repor</span></b></div>
+              <div class="row"><span>Pedidos atrasados</span><b>nenhum <span class="pill ok">ok</span></b></div>
+            </div>
+          </div>
+          <div class="compare"><div><small>Antes, feito à mão</small><b>~1 h por dia</b></div><div class="after"><small>Agora, automático</small><b>0 min do time</b></div></div>
+        </section>
+      </div>
+      <section class="panel" style="margin-top:16px">
+        <h2>Pedidos por dia</h2>
+        <p class="sub">Últimos 7 dias, calculado pelo robô.</p>
+        <div class="chart" id="chart"></div>
+      </section>
+    </div>
+
+    <!-- EXECUÇÕES -->
+    <div id="v-exec" hidden>
+      <div class="top"><div><h1>Execuções</h1><p>Cada vez que o robô rodou, quanto tempo levou e o que encontrou.</p></div></div>
+      <section class="panel"><div class="tbl"><table><thead><tr><th>Data</th><th>Início</th><th>Duração</th><th>Pedidos lidos</th><th>Alertas</th><th>Status</th></tr></thead><tbody id="exec-body"></tbody></table></div></section>
+    </div>
+
+    <!-- ALERTAS -->
+    <div id="v-alertas" hidden>
+      <div class="top"><div><h1>Alertas</h1><p>Itens que precisam de atenção, gerados pelas regras.</p></div></div>
+      <section class="panel"><div class="alerts" id="alerts"></div></section>
+    </div>
+
+    <!-- REGRAS -->
+    <div id="v-regras" hidden>
+      <div class="top"><div><h1>Regras</h1><p>O dono do negócio ajusta sem precisar de programador.</p></div></div>
+      <section class="panel"><div class="rules">
+        <div class="rule"><div><b>Estoque mínimo</b><small>Abaixo deste número, o item vira alerta</small></div><label style="position:absolute;left:-9999px" for="r-min">Estoque mínimo</label><input id="r-min" type="number" value="10" min="0"></div>
+        <div class="rule"><div><b>Horário do resumo</b><small>Quando o e-mail é enviado</small></div><label style="position:absolute;left:-9999px" for="r-h">Horário</label><input id="r-h" type="time" value="07:00" style="width:110px"></div>
+        <div class="rule"><div><b>Avisar pedidos atrasados</b><small>Inclui no e-mail pedidos fora do prazo</small></div><button type="button" class="sw" role="switch" aria-checked="true" aria-label="Avisar pedidos atrasados"></button></div>
+        <div class="rule"><div><b>Enviar também no WhatsApp</b><small>Resumo curto no celular do gestor</small></div><button type="button" class="sw" role="switch" aria-checked="false" aria-label="Enviar no WhatsApp"></button></div>
+      </div><p class="sub" style="margin:14px 0 0">Neste exemplo as mudanças não são salvas.</p></section>
+    </div>
+  </main>
+</div>
+
+<script>
+function $(id){return document.getElementById(id)}
+var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+$("hide-ex").onclick=function(){$("explain").hidden=true};
+document.querySelectorAll(".side [data-v]").forEach(function(b){b.onclick=function(){
+  ["painel","exec","alertas","regras"].forEach(function(k){$("v-"+k).hidden=k!==b.dataset.v});
+  document.querySelectorAll(".side [data-v]").forEach(function(x){x.toggleAttribute("aria-current",x===b);if(x===b)x.setAttribute("aria-current","page")});
+  window.scrollTo(0,0);
+}});
+var days=[["sex",102],["sáb",76],["dom",41],["seg",118],["ter",109],["qua",121],["qui",128]],max=140;
+$("chart").innerHTML=days.map(function(d){return '<div><em>'+d[1]+'</em><i style="height:'+(d[1]/max*100)+'%"></i><span>'+d[0]+'</span></div>'}).join("");
+var ex=[["21/11","07:00","38 s",128,2,"ok"],["20/11","07:00","41 s",121,1,"ok"],["19/11","07:00","36 s",109,0,"ok"],["18/11","07:00","44 s",118,1,"ok"],["17/11","07:00","29 s",41,0,"ok"],["16/11","07:00","31 s",76,0,"ok"],["15/11","07:00","39 s",102,1,"ok"]];
+function renderExec(){$("exec-body").innerHTML=ex.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4]+'</td><td><span class="pill ok">concluída</span></td></tr>'}).join("")}
+renderExec();
+var al=[["Água mineral 500 ml",8],["Suco de uva 1 L",6]];
+function renderAlerts(){
+  $("alerts").innerHTML=al.length?al.map(function(a,i){return '<div class="alert"><span class="ic">!</span><div><b>'+a[0]+'</b><small>'+a[1]+' unidades em estoque · mínimo 10</small></div><button type="button" data-res="'+i+'">Marcar como pedido</button></div>'}).join(""):'<div class="alert ok"><span class="ic">✓</span><div><b>Tudo em dia</b><small>Nenhum item abaixo do mínimo.</small></div><span></span></div>';
+  $("a-count").textContent=al.length;$("a-count").hidden=!al.length;$("k-alert").textContent=al.length;
+}
+renderAlerts();
+$("alerts").addEventListener("click",function(e){var b=e.target.closest("[data-res]");if(!b)return;al.splice(+b.dataset.res,1);renderAlerts()});
+document.querySelectorAll(".sw").forEach(function(s){s.onclick=function(){s.setAttribute("aria-checked",String(s.getAttribute("aria-checked")!=="true"))}});
+
+var busy=false;
+$("run").onclick=function(){
+  if(busy)return;busy=true;var btn=this;btn.disabled=true;btn.lastChild.textContent="Rodando...";
+  var items=document.querySelectorAll("#flow li"),log=$("log");log.innerHTML="";
+  items.forEach(function(li){li.className="";li.querySelector(".st").textContent="aguardando"});
+  var now=new Date(),hh=("0"+now.getHours()).slice(-2)+":"+("0"+now.getMinutes()).slice(-2);
+  var lines=[
+    [0,'<span class="t">'+hh+':01</span> Lendo vendas.xlsx, estoque.xlsx e pedidos.xlsx'],
+    [0,'<span class="t">'+hh+':03</span> <span class="g">3 planilhas lidas · 1.842 linhas</span>'],
+    [1,'<span class="t">'+hh+':09</span> Cruzando vendas de ontem com o estoque atual'],
+    [1,'<span class="t">'+hh+':14</span> <span class="g">128 pedidos encontrados</span>'],
+    [2,'<span class="t">'+hh+':18</span> Aplicando regra: estoque mínimo = 10'],
+    [2,'<span class="t">'+hh+':19</span> <span class="y">2 itens abaixo do mínimo</span>'],
+    [3,'<span class="t">'+hh+':22</span> Enviando resumo para roberto@novarota.com.br'],
+    [3,'<span class="t">'+hh+':24</span> <span class="g">E-mail entregue. Execução concluída.</span>']
+  ];
+  var d=reduce?0:520;
+  lines.forEach(function(l,i){setTimeout(function(){
+    var li=items[l[0]];
+    items.forEach(function(x,k){if(k<l[0]){x.className="done";x.querySelector(".st").textContent="ok"}});
+    if(li.className!=="done"){li.className="on";li.querySelector(".st").textContent="rodando"}
+    var div=document.createElement("div");div.innerHTML=l[1];log.appendChild(div);log.scrollTop=log.scrollHeight;
+    if(i===lines.length-1){
+      items.forEach(function(x){x.className="done";x.querySelector(".st").textContent="ok"});
+      $("m-time").textContent="agora, "+hh;var m=$("mail");m.classList.remove("fresh");void m.offsetWidth;m.classList.add("fresh");
+      ex.unshift([("0"+now.getDate()).slice(-2)+"/"+("0"+(now.getMonth()+1)).slice(-2),hh,"24 s",128,2,"ok"]);ex=ex.slice(0,8);renderExec();
+      btn.disabled=false;btn.lastChild.textContent="Rodar de novo";busy=false;
+    }
+  },i*d)});
+};
+</script>
+</body>
+</html>
