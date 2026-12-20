@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oficina Torque Certo</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0f2;--ink:#14181d;--mut:#5d6672;--steel:#232a33;--orange:#f07a1a;--line:#d5d9de;--ok:#1f9d55}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",sans-serif;font-weight:800;margin:0;line-height:1;text-transform:uppercase}
+p{margin:0}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+header{background:linear-gradient(90deg,var(--steel) 35%,rgba(35,42,51,.6)),url(../img/ofic-hero.jpg) center/cover;color:#fff}
+nav .w{display:flex;justify-content:space-between;align-items:center;height:64px}
+nav b{font-family:"Barlow Condensed",sans-serif;font-size:1.55rem;letter-spacing:.03em}
+nav b i{font-style:normal;color:var(--orange)}
+nav small{opacity:.75}
+.hi{padding:40px 0 56px;max-width:600px}
+.hi h1{font-size:clamp(2.6rem,6.5vw,4.4rem)}
+.hi p{opacity:.85;font-size:1.08rem;margin:12px 0 22px}
+.look{display:flex;gap:10px;flex-wrap:wrap;background:#fff;border-radius:14px;padding:10px}
+.look input{flex:1 1 180px;min-height:48px;border:1px solid var(--line);border-radius:10px;padding:0 14px;font:700 1.15rem Barlow,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--ink)}
+.btn{min-height:48px;border:0;border-radius:10px;background:var(--orange);color:#fff;font:700 1rem Barlow,sans-serif;padding:0 20px;cursor:pointer}
+.btn.g{background:var(--ok)}
+.btn.o{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.hint{font-size:.88rem;opacity:.8;margin-top:10px}
+.hint button{background:none;border:0;color:#ffd2ab;font:inherit;text-decoration:underline;cursor:pointer;padding:0;min-height:32px}
+main{padding:40px 0 70px}
+.res{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px}
+.box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.car{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.plate{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:1.5rem;border:2px solid var(--ink);border-radius:6px;padding:2px 12px;letter-spacing:.08em}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;position:relative;padding-bottom:18px}
+.tl li::after{content:"";position:absolute;left:13px;top:26px;bottom:0;width:2px;background:var(--line)}
+.tl li:last-child::after{display:none}
+.dot{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);background:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:800;color:#fff}
+.tl li.done .dot{background:var(--ok);border-color:var(--ok)}
+.tl li.now .dot{background:var(--orange);border-color:var(--orange)}
+.tl small{color:var(--mut);display:block}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+td{padding:10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap;font-weight:700}
+td label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+td input{accent-color:var(--orange);width:18px;height:18px;margin-top:2px}
+td small{color:var(--mut);display:block}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:1.2rem;margin:14px 0}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.note{background:#fff3e8;border:1px solid #f6c9a1;border-radius:12px;padding:12px;white-space:pre-line;font-size:.93rem;margin-top:14px}
+.empty{background:#fff;border:1px dashed var(--line);border-radius:18px;padding:30px;text-align:center;color:var(--mut)}
+.side{display:grid;gap:14px;margin-top:22px;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center}
+.side img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:18px;display:block}
+footer{border-top:1px solid var(--line);color:var(--mut);padding:24px 0;font-size:.88rem}
+@media(max-width:820px){.res,.side{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <nav><div class="w"><b>TORQUE<i>CERTO</i></b><small>Mecânica geral e revisão</small></div></nav>
+  <div class="w hi">
+    <h1>Acompanhe seu carro sem precisar ligar</h1>
+    <p>Digite a placa e veja em que etapa o serviço está. O orçamento chega aqui e você aprova só o que quiser fazer.</p>
+    <div class="look"><input id="pl" placeholder="Placa" maxlength="8" aria-label="Placa do carro"><button class="btn" id="bt">Ver status</button></div>
+    <p class="hint">Teste com a placa de exemplo <button id="demo">ABC1D23</button>.</p>
+  </div>
+</header>
+
+<main><div class="w">
+  <div id="out"><div class="empty">Digite uma placa para ver o andamento do serviço.</div></div>
+  <div class="side">
+    <img src="../img/ofic-2.jpg" alt="Mecânico trabalhando embaixo de um carro" loading="lazy">
+    <div><h2 style="font-size:2rem">Como funciona</h2><p style="color:var(--mut);margin-top:8px">A cada etapa concluída, o cliente recebe um aviso no WhatsApp com o link desta página. Nada de ligação para perguntar se o carro já está pronto.</p></div>
+  </div>
+</div></main>
+
+<footer><div class="w">Oficina Torque Certo · Marca, placa e valores fictícios, criados para demonstração. Nenhuma mensagem é enviada. Fotos: Pexels.</div></footer>
+
+<script>
+{
+const DB={'ABC1D23':{car:'Hatch 1.0 · 2019 · prata',etapas:[['Carro recebido','Seg, 8h40'],['Diagnóstico feito','Seg, 11h15'],['Aguardando sua aprovação','Orçamento abaixo'],['Serviço em execução',''],['Teste de rodagem',''],['Pronto para retirar','']],now:2,
+ itens:[['Troca de óleo e filtro','Óleo 5W30 sintético',189,true],['Pastilhas de freio dianteiras','Desgaste de 85%',260,true],['Alinhamento e balanceamento','Puxando para a direita',120,true],['Palhetas do limpador','Ressecadas, opcional',75,false]]}};
+const $=id=>document.getElementById(id);
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+let cur=null;
+const tot=()=>cur.itens.reduce((a,i,k)=>a+($('i'+k)?.checked?i[2]:0),0);
+const show=()=>{const p=$('pl').value.replace(/[^A-Za-z0-9]/g,'').toUpperCase();cur=DB[p];if(!cur){$('out').innerHTML=`<div class="empty">Não encontramos a placa ${p||'informada'}. Confira os caracteres ou teste com ABC1D23.</div>`;return}
+$('out').innerHTML=`<div class="res"><div class="box"><div class="car"><div><h3 style="font-size:1.6rem">Seu carro</h3><small style="color:var(--mut)">${cur.car}</small></div><span class="plate">${p.slice(0,3)}-${p.slice(3)}</span></div><ol class="tl" id="tl"></ol></div>
+<div class="box"><h3 style="font-size:1.6rem;margin-bottom:8px">Orçamento</h3><table>${cur.itens.map((i,k)=>`<tr><td><label><input type="checkbox" id="i${k}"${i[3]?' checked':''}><span>${i[0]}<small>${i[1]}</small></span></label></td><td>${brl(i[2])}</td></tr>`).join('')}</table><div class="tot"><span>Total aprovado</span><span id="tt"></span></div><div class="acts"><button class="btn g" id="ap">Aprovar selecionados</button><button class="btn o" id="ask">Tenho uma dúvida</button></div><div class="note" id="nt" hidden></div></div></div>`;
+drawTl();$('tt').textContent=brl(tot());
+$('out').querySelectorAll('input').forEach(c=>c.addEventListener('change',()=>$('tt').textContent=brl(tot())));
+$('ap').addEventListener('click',()=>{const n=$('nt'),sel=cur.itens.filter((i,k)=>$('i'+k).checked);n.hidden=false;if(!sel.length){n.textContent='Marque pelo menos um item para aprovar.';return}cur.now=3;drawTl();n.textContent=`Mensagem que a oficina receberia:\n\n"Aprovo: ${sel.map(i=>i[0]).join('; ')}. Total ${brl(tot())}."\n\nA linha do tempo avançou para "Serviço em execução". Neste exemplo, nada foi enviado.`});
+$('ask').addEventListener('click',()=>{const n=$('nt');n.hidden=false;n.textContent='Aqui abriria a conversa no WhatsApp com o mecânico responsável, já com a placa no texto. Neste exemplo, nada foi enviado.'})};
+const drawTl=()=>{$('tl').innerHTML=cur.etapas.map((e,k)=>`<li class="${k<cur.now?'done':k===cur.now?'now':''}"><span class="dot">${k<cur.now?'✓':''}</span><div><b>${e[0]}</b><small>${k===cur.now&&k===3?'Começou agora':e[1]||'Aguardando'}</small></div></li>`).join('')};
+$('bt').addEventListener('click',show);$('pl').addEventListener('keydown',e=>{if(e.key==='Enter')show()});
+$('demo').addEventListener('click',()=>{$('pl').value='ABC1D23';show()});
+}
+</script>
+</body>
+</html>

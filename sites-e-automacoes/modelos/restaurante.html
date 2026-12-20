@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cantina Dona Lúcia</title>
+<meta name="description" content="Modelo de site para restaurante italiano fictício: cardápio com abas por categoria, reserva de mesa simulada e horários. Visual vermelho-tomate, branco e verde-manjericão com ilustração de prato de massa. Cantina, trattoria, cardápio online.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#b3261e;--wine:#7a1712;--paper:#fffdf8;--basil:#2f6b3a;--ink:#241513;--mut:#6f5a56;--line:#efe2d8;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Karla,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;margin:0;line-height:1.05}
+p{margin:0}
+.w{max-width:1160px;margin:0 auto;padding:0 20px}
+nav{background:var(--red);color:#fff}
+nav .w{display:flex;justify-content:space-between;align-items:center;height:64px;gap:12px}
+nav b{font-family:"Playfair Display",serif;font-size:1.3rem}
+nav a{color:#fff;font-weight:700;text-decoration:none;border:2px solid #fff;border-radius:999px;padding:8px 16px}
+.hero{background:var(--red);color:#fff;background-image:repeating-linear-gradient(90deg,transparent 0 38px,rgba(255,255,255,.06) 38px 76px),repeating-linear-gradient(0deg,transparent 0 38px,rgba(255,255,255,.06) 38px 76px)}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;padding-top:50px;padding-bottom:60px}
+.hero h1{font-size:clamp(2.4rem,5.6vw,4.2rem)}
+.hero p{font-size:1.15rem;margin:16px 0 24px;color:#ffe3df;max-width:28em}
+.btn{display:inline-flex;align-items:center;min-height:44px;background:#fff;color:var(--red);font-weight:800;text-decoration:none;padding:12px 22px;border-radius:999px;border:0;cursor:pointer;font:700 1rem Karla,sans-serif}
+.hero-img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:22px;border:8px solid #fff;transform:rotate(1.5deg);box-shadow:0 30px 60px -28px rgba(0,0,0,.55);display:block}
+.gal{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;align-items:center}
+.gal img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:18px;display:block}
+@media(max-width:760px){.gal{grid-template-columns:1fr}}
+section{padding:68px 0}
+h2{font-size:clamp(1.9rem,4vw,2.8rem);color:var(--wine);margin-bottom:22px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:#fff;font:700 1rem Karla,sans-serif;color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--basil);border-color:var(--basil);color:#fff}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 40px}
+.dish{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px dashed var(--line)}
+.dish h3{font-size:1.15rem}
+.dish p{color:var(--mut);font-size:.95rem;margin-top:4px}
+.dish b{color:var(--red);white-space:nowrap;font-size:1.1rem}
+.veg{display:inline-block;margin-left:8px;font-family:Karla,sans-serif;font-size:.72rem;background:#e3f0e5;color:var(--basil);padding:2px 8px;border-radius:999px;vertical-align:middle}
+.book{background:var(--basil);color:#fff}
+.book .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px;align-items:start}
+.book h2{color:#fff}
+.book p{color:#d9ecdc}
+form{background:#fff;color:var(--ink);border-radius:20px;padding:22px;display:grid;gap:14px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+label{display:grid;gap:6px;font-weight:700;font-size:.92rem}
+select,input{font:16px Karla,sans-serif;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--paper);min-height:44px}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slots button{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--paper);font:700 .95rem Karla,sans-serif;cursor:pointer}
+.slots button[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+.slots button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+form .go{background:var(--red);color:#fff;justify-content:center}
+.ok{background:#fff6e8;border-radius:14px;padding:14px;font-weight:700;color:var(--wine)}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.info div{border-top:3px solid var(--red);padding-top:12px}
+.info b{display:block;font-family:"Playfair Display",serif;font-size:1.2rem;color:var(--wine)}
+footer{background:var(--wine);color:#f1cfca;padding:28px 0;font-size:.9rem}
+@media(max-width:760px){.hero .w,.book .w{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav><div class="w"><b>Cantina Dona Lúcia</b><a href="#reserva">Reservar</a></div></nav>
+<header class="hero"><div class="w">
+  <div>
+    <h1>Massa feita à mão, todo dia, desde 1998.</h1>
+    <p>Receitas da família servidas em porções generosas. Almoço de terça a domingo e jantar às sextas e sábados.</p>
+    <a class="btn" href="#cardapio">Ver cardápio</a>
+  </div>
+  <img class="hero-img" src="../img/rest-hero.jpg" alt="Prato de massa com legumes e queijo">
+</div></header>
+
+<section id="cardapio"><div class="w">
+  <h2>Cardápio</h2>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="menu" id="menu"></div>
+</div></section>
+
+<section class="book" id="reserva"><div class="w">
+  <div><h2>Reserve sua mesa</h2><p>Escolha o dia, o horário e quantas pessoas. A confirmação chega pelo WhatsApp da cantina.</p></div>
+  <form id="f">
+    <div class="row">
+      <label>Dia<select id="dia"></select></label>
+      <label>Pessoas<select id="pes"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>8</option></select></label>
+    </div>
+    <div><label>Horário</label><div class="slots" id="slots"></div></div>
+    <button class="btn go" type="submit">Pedir reserva</button>
+    <div class="ok" id="ok" hidden></div>
+  </form>
+</div></section>
+
+<section><div class="w gal"><img src="../img/rest-mesa.jpg" alt="Mesa com massas, salada e pão de alho" loading="lazy"><div><h2>Mesa cheia, do jeito da família</h2><p style="margin-top:12px">Pão de alho saindo do forno, massas com molho de tomate da casa e salada fresca para dividir.</p></div></div></section>
+<section><div class="w"><div class="info">
+  <div><b>Almoço</b>Terça a domingo, 11h30 às 15h30</div>
+  <div><b>Jantar</b>Sexta e sábado, 19h às 23h</div>
+  <div><b>Endereço</b>Rua das Oliveiras, 210</div>
+</div></div></section>
+<footer><div class="w">Marca, endereço e preços fictícios, criados para demonstração. Nenhuma reserva é enviada. Fotos: Pexels.</div></footer>
+
+<script>
+{
+const menu={
+ 'Massas':[['Espaguete ao sugo','Molho de tomate italiano e manjericão',54,1],['Fettuccine alfredo','Creme de leite fresco e parmesão',62,1],['Lasanha da Dona Lúcia','Ragu de carne cozido por 6 horas',68],['Nhoque de batata','Ao molho de quatro queijos',58,1]],
+ 'Carnes':[['Parmegiana de filé','Para duas pessoas, com arroz e fritas',129],['Frango à milanesa','Com espaguete ao alho e óleo',72],['Ossobuco','Com risoto de açafrão',96]],
+ 'Sobremesas':[['Tiramisù','Receita tradicional da casa',29,1],['Cannoli siciliano','Recheio de ricota e laranja',24,1],['Panna cotta','Calda de frutas vermelhas',26,1]],
+ 'Bebidas':[['Suco de laranja','Natural, 400 ml',12],['Água com gás','500 ml',7],['Café espresso','Grão da casa',8]]
+};
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const tabs=document.getElementById('tabs'),box=document.getElementById('menu');
+const show=c=>{tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.textContent===c));box.innerHTML=menu[c].map(([n,d,p,v])=>`<div class="dish"><div><h3>${n}${v?'<span class="veg">vegetariano</span>':''}</h3><p>${d}</p></div><b>${brl(p)}</b></div>`).join('')};
+tabs.innerHTML=Object.keys(menu).map(c=>`<button role="tab">${c}</button>`).join('');
+tabs.addEventListener('click',e=>{if(e.target.matches('button'))show(e.target.textContent)});
+show('Massas');
+const dia=document.getElementById('dia'),hoje=new Date();
+const ds=[];for(let i=0;ds.length<6;i++){const d=new Date(hoje.getFullYear(),hoje.getMonth(),hoje.getDate()+i);if(d.getDay()!==1)ds.push(d)}
+dia.innerHTML=ds.map((d,i)=>`<option value="${i}">${d.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'})}</option>`).join('');
+const horas=['11:30','12:00','12:30','13:00','13:30','14:00','19:00','20:00','21:00'];
+let hs=null;const slots=document.getElementById('slots');
+const draw=()=>{const d=ds[+dia.value],noite=d.getDay()===5||d.getDay()===6;slots.innerHTML=horas.map((h,i)=>{const off=(!noite&&h>='19')||((i+ +dia.value)%4===0);return `<button type="button" aria-pressed="${h===hs}" ${off?'disabled':''}>${h}</button>`}).join('')};
+slots.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;hs=b.textContent;draw()});
+dia.addEventListener('change',()=>{hs=null;draw()});draw();
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const ok=document.getElementById('ok');ok.hidden=false;ok.textContent=hs?`Pedido de reserva montado: ${document.getElementById('pes').value} pessoas, ${dia.options[dia.selectedIndex].text}, às ${hs}. No site real, a cantina receberia isto no WhatsApp. Neste exemplo, nada foi enviado.`:'Escolha um horário para continuar.'});
+}
+</script>
+</body>
+</html>

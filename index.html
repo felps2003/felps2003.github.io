@@ -529,6 +529,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   html{scroll-behavior:auto}
   .js .rv.pre{transform:none}
 }
+/* link para a aba de modelos */
+.more-models{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:24px;padding:28px 30px;border:1px solid rgba(62,230,201,.35);border-radius:20px;background:radial-gradient(500px circle at 0% 0%,rgba(62,230,201,.12),transparent 60%),var(--surface);text-decoration:none;transition:border-color .25s ease,transform .25s ease}
+.more-models:hover{border-color:var(--accent);transform:translateY(-3px)}
+.more-models>span:first-child{display:flex;flex-direction:column;gap:8px;max-width:44em}
+.more-models b{font-family:var(--f-display);font-size:1.45rem;line-height:1.2}
+.more-models small{color:var(--muted);font-size:.95rem}
 </style>
 </head>
 <body>
@@ -539,6 +545,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <ul id="nav-links">
       <li><a href="#servicos">Serviços</a></li>
       <li><a href="#exemplos">Exemplos</a></li>
+      <li><a href="sites-e-automacoes/">Sites e automações</a></li>
       <li><a href="#demo">Projeto com IA</a></li>
       <li><a href="#projetos">Projetos</a></li>
       <li><a href="#faq">Dúvidas</a></li>
@@ -716,6 +723,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
           </div>
         </a>
       </div>
+      <a class="more-models rv" href="sites-e-automacoes/">
+        <span><span class="eyebrow">Novo · 11 modelos</span><b>Veja todos os modelos de sites e automações</b><small>Peixaria, restaurante, loja de roupas, advocacia, padaria, hamburgueria, imobiliária, pousada, academia, oficina e agendamento automático no WhatsApp. Abra, teste no computador ou no celular e escolha o seu.</small></span>
+        <span class="btn primary">Ver os modelos <span aria-hidden="true">→</span></span>
+      </a>
       <p class="note">Marcas, pessoas e números fictícios, criados para demonstração. Nada é enviado ou cobrado nos exemplos.</p>
     </div>
   </section>
@@ -880,10 +891,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
               <textarea id="msg" rows="3" placeholder="Ex.: Tenho uma loja de roupas e quero vender pela internet."></textarea>
             </div>
             <div class="send">
-              <a class="btn primary" id="send-mail" href="mailto:felypenunes2010@gmail.com?subject=Or%C3%A7amento%20de%20projeto">Enviar por e-mail</a>
+              <a class="btn primary" id="send-mail" href="mailto:felypenunes1998@gmail.com?subject=Or%C3%A7amento%20de%20projeto">Enviar por e-mail</a>
               <a class="btn wa" id="wa" href="#contato" hidden>Enviar pelo WhatsApp</a>
             </div>
-            <div class="row"><span class="k">E-mail</span><span class="v" id="email">felypenunes2010@gmail.com</span><button type="button" class="copybtn" id="copy">Copiar</button></div>
+            <div class="row"><span class="k">E-mail</span><span class="v" id="email">felypenunes1998@gmail.com</span><button type="button" class="copybtn" id="copy">Copiar</button></div>
             <div class="links-mini"><a href="https://linkedin.com/in/felype-nunes-de-souza">LinkedIn</a><a href="https://github.com/felps2003">GitHub</a></div>
           </div>
 
@@ -1141,7 +1152,7 @@ window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
   }
   function upd(){
     var subj = "Orçamento" + (need ? ": " + need : "");
-    mail.href = "mailto:felypenunes2010@gmail.com?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(text());
+    mail.href = "mailto:felypenunes1998@gmail.com?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(text());
     if (WHATSAPP_NUMERO) wa.href = "https://wa.me/" + WHATSAPP_NUMERO + "?text=" + encodeURIComponent(text());
   }
   needBtns.forEach(function(b){ b.addEventListener("click", function(){

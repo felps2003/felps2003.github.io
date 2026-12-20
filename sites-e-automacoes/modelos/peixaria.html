@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maré Alta Pescados</title>
+<meta name="description" content="Modelo de site para peixaria fictícia: catálogo de pescados frescos com preço por quilo, montagem de pedido e mensagem pronta para WhatsApp. Visual azul-mar com ondas e fotos reais de pescados. Loja de pescados, vitrine de produtos, delivery.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--sea:#0b3d5c;--deep:#06263b;--ice:#f3f9fb;--foam:#dceff5;--coral:#ff6b4a;--ink:#0d2233;--mut:#557083;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ice);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;line-height:1.05}
+p{margin:0}
+a{color:inherit}
+.w{max-width:1180px;margin:0 auto;padding:0 20px}
+nav{background:var(--deep);color:#fff}
+nav .w{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-family:Fraunces,serif;font-weight:800;font-size:1.2rem}
+.logo svg{width:34px;height:34px}
+nav a.b{background:var(--coral);color:#fff;text-decoration:none;font-weight:800;padding:10px 16px;border-radius:999px;font-size:.92rem}
+.hero{background:var(--sea);color:#fff;position:relative;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:30px;align-items:center;padding-top:56px;padding-bottom:110px}
+.hero h1{font-size:clamp(2.3rem,5.5vw,4rem)}
+.hero p{color:#cfe6f0;font-size:1.12rem;margin:18px 0 26px;max-width:30em}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:6px 12px;border-radius:999px;font-weight:700;font-size:.88rem}
+.hero .art img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:24px;border:6px solid rgba(255,255,255,.12);box-shadow:0 30px 60px -30px rgba(0,0,0,.6);display:block}
+.waves{pointer-events:none;position:absolute;left:0;right:0;bottom:-1px;width:100%;height:80px}
+section{padding:70px 0}
+.top{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.top h2{font-size:clamp(1.9rem,4vw,2.8rem);color:var(--deep)}
+.top p{color:var(--mut);max-width:28em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.card{background:#fff;border:1px solid var(--foam);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.card .pic{margin:-18px -18px 4px;height:170px;border-radius:18px 18px 0 0;overflow:hidden;background:var(--foam)}
+.card .pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.card:hover .pic img{transform:scale(1.05)}
+.card{position:relative;overflow:hidden}
+.tag{position:absolute;top:12px;left:12px;z-index:1}
+.card h3{font-size:1.15rem;color:var(--deep)}
+.card small{color:var(--mut)}
+.price{font-weight:800;font-size:1.25rem;color:var(--sea)}
+.price s{font-weight:600;color:var(--mut);font-size:.85rem;margin-left:6px}
+.qty{display:flex;align-items:center;gap:8px;margin-top:auto}
+.qty button{width:44px;height:44px;border-radius:12px;border:1px solid var(--foam);background:var(--ice);font-size:1.3rem;font-weight:800;color:var(--sea);cursor:pointer}
+.qty output{flex:1;text-align:center;font-weight:800}
+.tag{align-self:flex-start;background:var(--coral);color:#fff;font-weight:800;font-size:.75rem;padding:3px 9px;border-radius:999px}
+.bag{position:sticky;bottom:12px;margin-top:26px;background:var(--deep);color:#fff;border-radius:18px;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;box-shadow:0 20px 40px -20px rgba(6,38,59,.6)}
+.bag b{font-size:1.2rem}
+.bag button{background:var(--coral);border:0;color:#fff;font:800 1rem "Nunito Sans",sans-serif;padding:13px 20px;border-radius:999px;cursor:pointer;min-height:44px}
+.bag button:disabled{opacity:.45;cursor:not-allowed}
+.how{background:var(--foam)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.steps div{background:#fff;border-radius:18px;padding:22px}
+.steps b{display:block;font-family:Fraunces,serif;font-size:2.4rem;color:var(--coral);line-height:1}
+.steps h3{margin:10px 0 6px;font-size:1.2rem;color:var(--deep)}
+.steps p{color:var(--mut)}
+footer{background:var(--deep);color:#b9d3df;padding:34px 0;font-size:.92rem}
+footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+dialog{border:0;border-radius:20px;padding:0;max-width:420px;width:calc(100% - 32px)}
+dialog::backdrop{background:rgba(6,38,59,.6)}
+.chat{background:#e9e1d6;padding:18px}
+.chat .head{background:#0f5a4a;color:#fff;margin:-18px -18px 14px;padding:14px 18px;font-weight:800}
+.msg{background:#dcf8c6;border-radius:12px 12px 2px 12px;padding:12px 14px;margin-left:30px;white-space:pre-line;font-size:.95rem}
+.dlg-f{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.dlg-f small{color:var(--mut)}
+.dlg-f button{background:var(--sea);color:#fff;border:0;border-radius:999px;padding:11px 18px;font-weight:800;cursor:pointer}
+@media(max-width:760px){.hero .w{grid-template-columns:1fr;padding-bottom:90px}}
+@media(prefers-reduced-motion:no-preference){.fish{animation:swim 6s ease-in-out infinite}@keyframes swim{50%{transform:translate(-10px,6px)}}}
+</style>
+</head>
+<body>
+<nav><div class="w">
+  <div class="logo"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#ff6b4a"/><path d="M8 21c5-7 15-8 21 0-6 7-16 7-21 0zM29 21l6-5v10z" fill="#fff"/><circle cx="14" cy="19.5" r="1.6" fill="#06263b"/></svg>Maré Alta Pescados</div>
+  <a class="b" href="#catalogo">Fazer pedido</a>
+</div></nav>
+
+<header class="hero">
+  <div class="w">
+    <div>
+      <h1>Do barco para a sua cozinha no mesmo dia.</h1>
+      <p>Peixes e frutos do mar escolhidos de manhã no porto, limpos do jeito que você pedir e entregues gelados até o fim da tarde.</p>
+      <div class="chips"><span>Pedido até 11h</span><span>Entrega no mesmo dia</span><span>Limpeza grátis</span></div>
+    </div>
+    <div class="art"><img src="../img/peix-hero.jpg" alt="Peixes, camarões e limão sobre gelo"></div>
+  </div>
+  <svg class="waves" viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 40c120-30 240-30 360 0s240 30 360 0 240-30 360 0 240 30 360 0v40H0z" fill="#f3f9fb"/></svg>
+</header>
+
+<section id="catalogo"><div class="w">
+  <div class="top"><h2>Pescado do dia</h2><p>Escolha a quantidade em quilos. Montamos a mensagem do pedido para você enviar pelo WhatsApp.</p></div>
+  <div class="grid" id="grid"></div>
+  <div class="bag"><div><small>Seu pedido</small><br><b id="total">R$ 0,00</b> <span id="kg"></span></div><button id="send" disabled>Enviar pedido pelo WhatsApp</button></div>
+</div></section>
+
+<section class="how"><div class="w">
+  <div class="top"><h2>Como funciona</h2></div>
+  <div class="steps">
+    <div><b>1</b><h3>Você escolhe</h3><p>Monte o pedido aqui no site ou chame direto no WhatsApp.</p></div>
+    <div><b>2</b><h3>A gente prepara</h3><p>Filé, posta ou inteiro limpo. Diga como quer e cortamos na hora.</p></div>
+    <div><b>3</b><h3>Chega gelado</h3><p>Caixa térmica com gelo, na sua porta até as 18h.</p></div>
+  </div>
+</div></section>
+
+<footer><div class="w"><span>Maré Alta Pescados · Mercado do Porto, box 12</span><span>Marca e preços fictícios, criados para demonstração. Nada é enviado. Fotos: Pexels.</span></div></footer>
+
+<dialog id="dlg"><div class="chat"><div class="head">Maré Alta Pescados</div><div class="msg" id="msg"></div></div><div class="dlg-f"><small>Exemplo: nada foi enviado.</small><button id="close">Fechar</button></div></dialog>
+
+<script>
+{
+const img=(f,a)=>`<img src="../img/${f}.jpg" alt="${a}" loading="lazy">`;
+const items=[
+ {n:'Filé de peixe branco',d:'Sem espinha, pronto para grelhar',p:49.9,i:img('peix-file','Filé de peixe branco sobre gelo'),t:'Mais pedido'},
+ {n:'Salmão em posta',d:'Postas de 2 cm, pele preservada',p:89.9,o:99.9,i:img('peix-salmao','Postas de salmão'),t:'Oferta'},
+ {n:'Camarão rosa',d:'Inteiro, ótimo no alho e óleo',p:79.9,i:img('peix-camarao','Camarões rosa')},
+ {n:'Robalo inteiro',d:'Limpo, escamado, pronto para o forno',p:69.9,i:img('peix-robalo','Robalo inteiro sobre gelo')},
+ {n:'Sargo fresco',d:'Inteiro, ideal para assar na brasa',p:44.9,i:img('peix-sargo','Peixes inteiros sobre gelo')},
+ {n:'Sardinha fresca',d:'Ótima na brasa ou no forno',p:19.9,i:img('peix-sardinha','Sardinhas frescas')}
+];
+const q=items.map(()=>0);
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const grid=document.getElementById('grid');
+grid.innerHTML=items.map((it,k)=>`<article class="card">${it.t?`<span class="tag">${it.t}</span>`:''}<div class="pic">${it.i}</div><h3>${it.n}</h3><small>${it.d}</small><div class="price">${brl(it.p)}/kg${it.o?`<s>${brl(it.o)}</s>`:''}</div><div class="qty"><button data-k="${k}" data-s="-0.5" aria-label="Menos meio quilo de ${it.n}">−</button><output id="q${k}">0 kg</output><button data-k="${k}" data-s="0.5" aria-label="Mais meio quilo de ${it.n}">+</button></div></article>`).join('');
+const upd=()=>{let t=0,kg=0;q.forEach((v,k)=>{t+=v*items[k].p;kg+=v;document.getElementById('q'+k).textContent=v.toLocaleString('pt-BR')+' kg'});document.getElementById('total').textContent=brl(t);document.getElementById('kg').textContent=kg?`· ${kg.toLocaleString('pt-BR')} kg`:'';document.getElementById('send').disabled=!kg};
+grid.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.k;q[k]=Math.max(0,q[k]+ +b.dataset.s);upd()});
+const dlg=document.getElementById('dlg');
+document.getElementById('send').addEventListener('click',()=>{const lines=q.map((v,k)=>v?`• ${v.toLocaleString('pt-BR')} kg de ${items[k].n} (${brl(v*items[k].p)})`:'').filter(Boolean);const t=q.reduce((s,v,k)=>s+v*items[k].p,0);document.getElementById('msg').textContent=`Olá, Maré Alta! Quero fazer um pedido:\n${lines.join('\n')}\n\nTotal estimado: ${brl(t)}\nEntrega hoje, por favor.`;dlg.showModal()});
+document.getElementById('close').addEventListener('click',()=>dlg.close());
+upd();
+}
+</script>
+</body>
+</html>

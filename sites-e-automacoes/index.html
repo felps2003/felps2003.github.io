@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sites e automações | Felype Nunes</title>
+<meta name="description" content="Modelos de sites, lojas virtuais e automações para pequenos negócios. Abra cada modelo funcionando, veja no computador ou no celular e escolha o que adaptar para o seu negócio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b12;--bg2:#0b1220;--sf:#0f1828;--sf2:#132036;--line:#1d2b44;--ink:#eaf1fb;--mut:#8ea0bb;--ac:#3ee6c9;--ac2:#4f8cff;--aci:#04110f;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Sora,"Segoe UI",sans-serif;margin:0;line-height:1.06;letter-spacing:-.02em}
+p{margin:0}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:6px}
+.w{max-width:1200px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font:700 .98rem Manrope,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn.p{background:var(--ac);color:var(--aci)}
+.btn.p:hover{transform:translateY(-2px);box-shadow:0 10px 34px -8px rgba(62,230,201,.55)}
+.btn.g{background:rgba(255,255,255,.03);border-color:var(--line);color:var(--ink)}
+.btn.g:hover{border-color:var(--ac)}
+nav{position:sticky;top:0;z-index:20;background:rgba(7,11,18,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-family:Sora,sans-serif;font-weight:700;text-decoration:none}
+.brand i{width:28px;height:28px;border-radius:8px;background:conic-gradient(from 200deg,var(--ac),var(--ac2),var(--ac));display:grid;place-items:center;font-style:normal;color:var(--aci);font-size:.78rem;font-weight:800}
+nav .btn{min-height:40px;padding:0 16px;font-size:.9rem}
+nav .btn,.brand{white-space:nowrap}
+@media(max-width:480px){nav .btn.p{display:none}}
+
+.hero{position:relative;overflow:hidden;background:radial-gradient(55% 60% at 75% 40%,rgba(79,140,255,.2),transparent 70%),radial-gradient(40% 40% at 90% 80%,rgba(62,230,201,.14),transparent 70%),linear-gradient(180deg,var(--bg),var(--bg2))}
+.hero .w{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:40px;align-items:center;padding-top:56px;padding-bottom:64px}
+.hero h1{font-size:clamp(2.3rem,5vw,3.6rem);font-weight:800}
+.hero h1 span{background:linear-gradient(100deg,var(--ac),var(--ac2) 75%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{color:var(--mut);font-size:1.1rem;margin:18px 0 26px;max-width:31em}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;margin-bottom:12px;padding-bottom:4px}
+.tabs button{flex:none}
+.tabs button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--sf);color:var(--mut);font:600 .88rem Manrope,sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{color:var(--aci);background:var(--ac);border-color:var(--ac)}
+.browser{background:var(--sf);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.85)}
+.bbar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--sf2)}
+.bbar i{width:10px;height:10px;border-radius:50%;background:#2a3a57}
+.bbar span{flex:1;margin-left:8px;background:var(--bg);border-radius:8px;padding:5px 12px;font-size:.8rem;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shot{position:relative;aspect-ratio:16/10.5;overflow:hidden;background:#fff}
+.shot iframe,.thumb iframe{position:absolute;top:0;left:0;width:1280px;height:2000px;border:0;transform-origin:0 0;transform:scale(var(--s,.5));pointer-events:none}
+
+section{padding:84px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:30px}
+.head h2{font-size:clamp(1.9rem,4vw,2.8rem)}
+.head p{color:var(--mut);max-width:32em}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mut);font:600 .92rem Manrope,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{border-color:var(--ac);color:var(--ac);background:rgba(62,230,201,.08)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.card{background:linear-gradient(180deg,var(--sf2),var(--sf));border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .25s,transform .25s}
+.card:hover{border-color:rgba(62,230,201,.4);transform:translateY(-3px)}
+.thumb{position:relative;aspect-ratio:16/11;overflow:hidden;background:#fff;cursor:pointer;border:0;padding:0;display:block;width:100%}
+.card .b{padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.kind{align-self:flex-start;font-size:.78rem;font-weight:700;color:var(--ac);border:1px solid rgba(62,230,201,.4);border-radius:999px;padding:3px 10px}
+.card h3{font-size:1.22rem}
+.card p{color:var(--mut);font-size:.95rem}
+.card ul{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:.9rem}
+.card li::before{content:"✓ ";color:var(--ac);font-weight:800}
+.card .act{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.card .act .btn{min-height:42px;padding:0 16px;font-size:.9rem}
+.note{color:var(--mut);font-size:.85rem;margin-top:18px}
+
+.more{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.links a{display:block;text-decoration:none;background:var(--sf);border:1px solid var(--line);border-radius:14px;padding:18px}
+.links a:hover{border-color:var(--ac)}
+.links b{display:block;font-family:Sora,sans-serif;margin-bottom:4px}
+.links span{color:var(--mut);font-size:.92rem}
+
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.steps div{border-top:2px solid var(--line);padding-top:16px}
+.steps div:first-child{border-color:var(--ac)}
+.steps b{font-family:Sora,sans-serif;font-size:1.15rem}
+.steps p{color:var(--mut);margin-top:6px}
+.swap{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.swap span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.9rem;color:#c3d0e4}
+
+.contact{text-align:center}
+.contact h2{font-size:clamp(2rem,4.4vw,3rem)}
+.contact p{color:var(--mut);max-width:34em;margin:14px auto 24px}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-size:.86rem}
+footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* visualizador */
+#viewer{position:fixed;inset:0;z-index:50;background:rgba(4,7,12,.92);display:flex;flex-direction:column}
+.vbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg)}
+.vbar h3{font-size:1.05rem;flex:1}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{min-height:40px;padding:0 14px;border:0;background:transparent;color:var(--mut);font:600 .88rem Manrope,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--sf2);color:var(--ink)}
+.vclose{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font-size:1.3rem;cursor:pointer}
+.vbody{flex:1;display:flex;justify-content:center;padding:14px;overflow:hidden}
+.vbody iframe{width:100%;max-width:1280px;height:100%;border:0;border-radius:12px;background:#fff;transition:max-width .3s}
+.vbody.mob iframe{max-width:390px;border:10px solid #111;border-radius:30px}
+#want{position:fixed;inset:0;z-index:60;background:rgba(4,7,12,.7);display:grid;place-items:center;padding:16px}
+.wbox{background:var(--sf);border:1px solid var(--line);border-radius:20px;padding:24px;max-width:480px;width:100%}
+.wbox h3{font-size:1.4rem}
+.wbox p{color:var(--mut);margin:10px 0}
+.msg{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;font-size:.95rem}
+.wbox .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.ct{font-size:.95rem;line-height:1.7;margin-top:12px}
+.ct b{color:var(--ink)}
+@media(max-width:860px){.hero .w{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav><div class="w">
+  <a class="brand" href="../"><i>FN</i>Felype Nunes</a>
+  <div style="display:flex;gap:8px;align-items:center"><a class="btn g" href="../">← Portfólio</a><a class="btn p" href="#contato">Contato</a></div>
+</div></nav>
+
+<header class="hero" id="topo"><div class="w">
+  <div>
+    <h1>Escolha um modelo. Eu faço <span>com a cara do seu negócio.</span></h1>
+    <p class="lead">Sites, lojas virtuais e automações prontos para você testar como cliente. Gostou de um? Diga qual, e eu adapto com os seus produtos, fotos, cores e WhatsApp.</p>
+    <div class="cta"><a class="btn p" href="#modelos">Explorar os modelos</a><a class="btn g" href="#contato">Quero um orçamento</a></div>
+  </div>
+  <div>
+    <div class="tabs" id="htabs"></div>
+    <div class="browser">
+      <div class="bbar"><i></i><i></i><i></i><span id="hurl"></span></div>
+      <div class="shot" id="hshot"><iframe id="hframe" title="Prévia do modelo em destaque" tabindex="-1"></iframe></div>
+    </div>
+  </div>
+</div></header>
+
+<section id="modelos"><div class="w">
+  <div class="head">
+    <div><h2>Modelos para abrir e testar</h2><p style="margin-top:10px">Clique em um modelo para abrir em tela cheia, ver no computador ou no celular e usar de verdade.</p></div>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="note">Marcas, pessoas e preços dos modelos são fictícios, criados para demonstração. Nada é enviado ou cobrado.</p>
+</div></section>
+
+<section class="more"><div class="w">
+  <div class="head"><div><h2>Mais exemplos completos</h2><p style="margin-top:10px">Outros quatro projetos de demonstração que estão no meu portfólio, abertos em uma nova aba.</p></div></div>
+  <div class="links">
+    <a href="../exemplos/clinica.html" target="_blank" rel="noopener"><b>Clínica odontológica ↗</b><span>Página que transforma visita em agendamento pelo WhatsApp.</span></a>
+    <a href="../exemplos/loja-cafe.html" target="_blank" rel="noopener"><b>Loja de café especial ↗</b><span>Catálogo, carrinho, frete e finalização de pedido.</span></a>
+    <a href="../exemplos/automacao.html" target="_blank" rel="noopener"><b>Relatório automático ↗</b><span>Robô que junta planilhas e envia o resumo sozinho.</span></a>
+    <a href="../exemplos/petshop.html" target="_blank" rel="noopener"><b>Pet shop com atendente virtual ↗</b><span>IA que responde preços e agenda banhos 24 horas.</span></a>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <div class="head"><div><h2>Do modelo ao seu site</h2><p style="margin-top:10px">Você sabe o que vai receber e quando, antes de qualquer linha de código.</p></div></div>
+  <div class="steps">
+    <div><b>Você escolhe</b><p>Diga qual modelo mais combina com você. Pode misturar ideias de dois.</p></div>
+    <div><b>Proposta fechada</b><p>Escopo e prazo por escrito, depois de uma conversa sobre o seu negócio.</p></div>
+    <div><b>Construção em etapas</b><p>Você testa cada parte e pede ajustes no caminho.</p></div>
+    <div><b>No ar e com suporte</b><p>Publicação no seu domínio e manutenção mensal opcional.</p></div>
+  </div>
+  <div class="swap"><span>Seu nome e logotipo</span><span>Suas fotos e produtos</span><span>Suas cores</span><span>Seu WhatsApp</span><span>Seus preços e horários</span><span>Seu domínio</span></div>
+</div></section>
+
+<section class="contact" id="contato"><div class="w">
+  <h2>Achou o seu modelo?</h2>
+  <p>Me mande o nome do modelo e um pouco sobre o seu negócio. Eu respondo por e-mail com uma proposta de escopo e prazo.</p>
+  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><button class="btn p" data-want="">Montar minha mensagem</button><a class="btn g" href="mailto:felypenunes1998@gmail.com?subject=Or%C3%A7amento">felypenunes1998@gmail.com</a></div>
+</div></section>
+
+<footer><div class="w"><span>Felype Nunes · Sites, lojas virtuais e automações · <a href="../">Voltar ao portfólio</a> · <a href="mailto:felypenunes1998@gmail.com">felypenunes1998@gmail.com</a></span><span>Modelos de demonstração com marcas fictícias. Fotos: Pexels, licença gratuita.</span></div></footer>
+
+<div id="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="vt">
+  <div class="vbar">
+    <h3 id="vt"></h3>
+    <div class="seg"><button id="vd" aria-pressed="true">Computador</button><button id="vm" aria-pressed="false">Celular</button></div>
+    <button class="btn p" id="vwant" style="min-height:40px">Quero algo assim</button>
+    <button class="vclose" id="vx" aria-label="Fechar">×</button>
+  </div>
+  <div class="vbody" id="vb"><iframe id="vf" title="Modelo aberto"></iframe></div>
+</div>
+
+<div id="want" hidden role="dialog" aria-modal="true" aria-labelledby="wt">
+  <div class="wbox">
+    <h3 id="wt">Sua mensagem está pronta</h3>
+    <p>Copie o texto abaixo, troque o que estiver entre parênteses e me envie por e-mail.</p>
+    <div class="msg" id="wmsg"></div>
+    <div class="ct">E-mail: <b>felypenunes1998@gmail.com</b><br>LinkedIn: <a href="https://linkedin.com/in/felype-nunes-de-souza" target="_blank" rel="noopener">Felype Nunes</a></div>
+    <div class="row"><button class="btn p" id="wcopy">Copiar mensagem</button><a class="btn g" id="wmail" href="#">Abrir e-mail</a><button class="btn g" id="wx">Fechar</button></div>
+    <p id="wok" style="font-size:.88rem"></p>
+  </div>
+</div>
+
+<script>
+{
+const M=[
+ {id:'peixaria',code:'M01',k:'Loja',n:'Peixaria · Maré Alta',d:'Vitrine de pescados com preço por quilo e pedido montado para o WhatsApp.',f:['Catálogo com fotos e ofertas','Pedido em quilos com total na hora','Mensagem pronta para o WhatsApp'],why:'peixarias, açougues, hortifrútis e empórios'},
+ {id:'restaurante',code:'M02',k:'Site',n:'Restaurante · Cantina Dona Lúcia',d:'Cardápio por categoria e pedido de reserva com horários livres.',f:['Cardápio com abas e preços','Reserva por dia, horário e pessoas','Horários e endereço em destaque'],why:'restaurantes, pizzarias, cafés e bares'},
+ {id:'moda',code:'M03',k:'Loja',n:'Loja de roupas · Linha Solta',d:'Loja virtual com filtros, cores, tamanhos e sacola.',f:['Filtro por categoria','Escolha de cor e tamanho','Barra de frete grátis na sacola'],why:'lojas de roupas, calçados e acessórios'},
+ {id:'advocacia',code:'M04',k:'Site',n:'Escritório · Prado & Menezes',d:'Site institucional sóbrio com triagem do caso em três perguntas.',f:['Áreas de atuação','Triagem que resume o caso','Dúvidas frequentes'],why:'advocacia, contabilidade e consultorias'},
+ {id:'agendamento-whatsapp',code:'M05',k:'Automação',n:'Agendamento no WhatsApp · Salão',d:'Robô que conversa com o cliente e preenche a agenda sozinho.',f:['Mostra só horários livres','Confirma e marca na agenda','Lembrete na véspera'],why:'salões, barbearias, clínicas e estúdios'},
+ {id:'padaria',code:'M06',k:'Loja',n:'Padaria · Fornada da Vila',d:'Encomenda de pães e doces para retirar no dia seguinte, no horário escolhido.',f:['Vitrine com fotos e quantidades','Cesta com total na hora','Horário de retirada'],why:'padarias, confeitarias, docerias e marmitarias'},
+ {id:'hamburgueria',code:'M07',k:'Loja',n:'Hamburgueria · Brasa 77',d:'Cardápio de delivery com adicionais, taxa por bairro e pedido pronto para o WhatsApp.',f:['Adicionais com preço','Taxa de entrega por bairro','Pedido formatado no WhatsApp'],why:'hamburguerias, pizzarias, açaí e lanchonetes'},
+ {id:'imobiliaria',code:'M08',k:'Site',n:'Imobiliária · Casa Nova',d:'Vitrine de imóveis com filtros de compra, aluguel, quartos e bairro.',f:['Filtros de comprar ou alugar','Fichas com fotos e metragem','Pedido de visita com horário'],why:'imobiliárias, corretores e construtoras'},
+ {id:'pousada',code:'M09',k:'Site',n:'Pousada · Vento Leste',d:'Site de pousada com quartos, cálculo das diárias e pedido de reserva.',f:['Quartos com fotos e capacidade','Estimativa por noites','Pedido de reserva no WhatsApp'],why:'pousadas, hostels, chalés e casas de temporada'},
+ {id:'academia',code:'M10',k:'Site',n:'Academia · Ritmo',d:'Planos, grade de aulas por dia e reserva da aula experimental.',f:['Planos lado a lado','Grade com vagas por aula','Aula experimental em um toque'],why:'academias, estúdios de pilates, lutas e dança'},
+ {id:'oficina',code:'M11',k:'Automação',n:'Oficina · Torque Certo',d:'O cliente digita a placa, vê em que etapa o carro está e aprova o orçamento.',f:['Status do serviço pela placa','Orçamento com itens opcionais','Aprovação sem ligação'],why:'oficinas, assistências técnicas e lava-rápidos'}
+];
+const src=m=>`modelos/${m.id}.html`;
+const grid=document.getElementById('grid'),chips=document.getElementById('chips');
+let filt='Todos';
+const kinds=['Todos','Site','Loja','Automação'];
+chips.innerHTML=kinds.map(k=>`<button data-k="${k}">${k==='Todos'?'Todos':k==='Site'?'Sites':k==='Loja'?'Lojas':'Automações'}</button>`).join('');
+const fit=()=>document.querySelectorAll('.thumb,.shot').forEach(t=>t.style.setProperty('--s',t.clientWidth/1280));
+const ro=new ResizeObserver(fit);
+const draw=()=>{
+ chips.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===filt));
+ grid.innerHTML=M.filter(m=>filt==='Todos'||m.k===filt).map(m=>`<article class="card"><button class="thumb" data-open="${m.id}" aria-label="Abrir o modelo ${m.n}"><iframe src="${src(m)}" loading="lazy" tabindex="-1" aria-hidden="true" title=""></iframe></button><div class="b"><span class="kind">${m.k} · ${m.code}</span><h3>${m.n}</h3><p>${m.d}</p><ul>${m.f.map(x=>`<li>${x}</li>`).join('')}</ul><p style="font-size:.86rem">Serve para ${m.why}.</p><div class="act"><button class="btn g" data-open="${m.id}">Abrir modelo</button><button class="btn p" data-want="${m.id}">Quero algo assim</button></div></div></article>`).join('');
+ grid.querySelectorAll('.thumb').forEach(t=>ro.observe(t));fit();
+};
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b){filt=b.dataset.k;draw()}});
+
+const htabs=document.getElementById('htabs'),hf=document.getElementById('hframe');
+htabs.innerHTML=M.map(m=>`<button data-h="${m.id}">${m.n.split(' · ')[0]}</button>`).join('');
+const hero=id=>{htabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.h===id));const m=M.find(x=>x.id===id);hf.src=src(m);document.getElementById('hurl').textContent=`seunegocio.com.br · modelo ${m.code}`};
+htabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)hero(b.dataset.h)});
+ro.observe(document.getElementById('hshot'));
+
+const V=document.getElementById('viewer'),vf=document.getElementById('vf'),vb=document.getElementById('vb');
+let cur=null,last=null;
+const open=id=>{cur=M.find(m=>m.id===id);last=document.activeElement;vf.src=src(cur);document.getElementById('vt').textContent=`${cur.n} · ${cur.code}`;mode(false);V.hidden=false;document.body.style.overflow='hidden';document.getElementById('vx').focus()};
+const close=()=>{V.hidden=true;vf.src='about:blank';document.body.style.overflow='';last&&last.focus()};
+const mode=m=>{vb.classList.toggle('mob',m);document.getElementById('vd').setAttribute('aria-pressed',!m);document.getElementById('vm').setAttribute('aria-pressed',m)};
+document.getElementById('vd').addEventListener('click',()=>mode(false));
+document.getElementById('vm').addEventListener('click',()=>mode(true));
+document.getElementById('vx').addEventListener('click',close);
+
+const W=document.getElementById('want'),wm=document.getElementById('wmsg');
+const want=id=>{const m=M.find(x=>x.id===id);const t=m?`Olá, Felype! Vi o modelo ${m.code} (${m.n}) e quero algo assim para o meu negócio: (nome do negócio), que trabalha com (o que você vende ou faz). Podemos conversar sobre um orçamento?`:`Olá, Felype! Vi seus modelos e quero um site ou automação para o meu negócio: (nome do negócio), que trabalha com (o que você vende ou faz). Podemos conversar sobre um orçamento?`;wm.textContent=t;document.getElementById('wmail').href='mailto:felypenunes1998@gmail.com?subject='+encodeURIComponent('Orçamento'+(m?` · modelo ${m.code}`:''))+'&body='+encodeURIComponent(t);document.getElementById('wok').textContent='';W.hidden=false;document.getElementById('wcopy').focus()};
+document.getElementById('wcopy').addEventListener('click',async()=>{const ok=document.getElementById('wok');try{await navigator.clipboard.writeText(wm.textContent);ok.textContent='Mensagem copiada.'}catch(e){ok.textContent='Não deu para copiar aqui. Selecione o texto acima e copie.'}});
+document.getElementById('wx').addEventListener('click',()=>{W.hidden=true});
+document.getElementById('vwant').addEventListener('click',()=>want(cur&&cur.id));
+
+document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){open(o.dataset.open);return}const w=e.target.closest('[data-want]');if(w&&w.id!=='vwant')want(w.dataset.want)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!W.hidden)W.hidden=true;else if(!V.hidden)close()}});
+
+draw();hero('peixaria');
+}
+</script>
+</body>
+</html>

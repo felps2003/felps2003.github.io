@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brasa 77 Burger</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#111;--card:#1b1b1b;--line:#2c2c2c;--fire:#ff5a1f;--mustard:#ffc531;--ink:#f6f1ea;--mut:#a59d93;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;margin:0;line-height:1;letter-spacing:.01em;text-transform:uppercase}
+p{margin:0}
+.w{max-width:1180px;margin:0 auto;padding:0 20px}
+nav .w{display:flex;justify-content:space-between;align-items:center;height:66px;gap:12px}
+nav b{font-family:Anton,sans-serif;font-weight:400;font-size:1.6rem;letter-spacing:.02em}
+nav b i{font-style:normal;color:var(--fire)}
+.cartb{min-height:44px;border:0;border-radius:999px;background:var(--fire);color:#fff;font:800 .95rem Inter,sans-serif;padding:0 18px;cursor:pointer}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:20px;padding:24px 0 40px}
+.hero h1{font-size:clamp(3rem,8vw,6.2rem)}
+.hero h1 span{color:var(--fire)}
+.hero p{color:var(--mut);font-size:1.1rem;margin:16px 0 22px;max-width:28em}
+.hero img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:28px;display:block}
+.badges{display:flex;gap:10px;flex-wrap:wrap}
+.badges span{border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-weight:700;font-size:.88rem}
+.badges b{color:var(--mustard)}
+section{padding:40px 0 70px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 22px}
+.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:700 .95rem Inter,sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.it img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.it .b{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.it h3{font-size:1.5rem}
+.it small{color:var(--mut)}
+.ex{display:flex;flex-wrap:wrap;gap:6px}
+.ex label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:.85rem;cursor:pointer}
+.ex input{accent-color:var(--fire)}
+.it .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px}
+.it .pr{font-weight:800;font-size:1.15rem;color:var(--mustard)}
+.add{min-height:44px;border:0;border-radius:12px;background:var(--fire);color:#fff;font:800 .95rem Inter,sans-serif;padding:0 16px;cursor:pointer}
+aside{position:fixed;inset:0 0 0 auto;width:min(400px,100%);background:#161616;border-left:1px solid var(--line);transform:translateX(100%);transition:transform .25s;z-index:5;display:flex;flex-direction:column}
+aside.on{transform:none}
+aside header{display:flex;justify-content:space-between;align-items:center;padding:18px;border-bottom:1px solid var(--line)}
+aside header button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:1.4rem;cursor:pointer}
+.items{flex:1;overflow:auto;padding:12px 18px;display:grid;gap:10px;align-content:start}
+.ci{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding-bottom:10px}
+.ci small{display:block;color:var(--mut)}
+.ci button{background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;font:inherit;font-size:.85rem;min-height:32px}
+.sum{padding:18px;border-top:1px solid var(--line);display:grid;gap:10px}
+.sum select{min-height:44px;border-radius:12px;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:0 10px;font:inherit}
+.ln{display:flex;justify-content:space-between;color:var(--mut)}
+.ln.t{color:var(--ink);font-weight:800;font-size:1.2rem}
+.note{background:#22190f;border:1px solid #4a3215;border-radius:14px;padding:12px;white-space:pre-line;font-size:.9rem;color:#f4d9b5}
+footer{border-top:1px solid var(--line);color:var(--mut);padding:26px 0;font-size:.88rem}
+@media(max-width:780px){.hero{grid-template-columns:1fr}.hero img{order:-1}}
+</style>
+</head>
+<body>
+<nav><div class="w"><b>BRASA<i>77</i></b><button class="cartb" id="cb">Pedido (0)</button></div></nav>
+<div class="w hero">
+  <div>
+    <h1>Smash na brasa, <span>na sua porta</span> em 35 min.</h1>
+    <p>Blend da casa de 160 g, pão de brioche selado na manteiga e molhos feitos aqui. Monte seu pedido e mande pronto pelo WhatsApp.</p>
+    <div class="badges"><span><b>Ter a dom</b> 18h às 23h30</span><span>Entrega em 8 bairros</span></div>
+  </div>
+  <img src="../img/burg-hero.jpg" alt="Hambúrguer com alface e tomate ao lado de batatas fritas">
+</div>
+
+<section id="cardapio"><div class="w">
+  <h2 style="font-size:clamp(2.2rem,5vw,3.4rem)">Cardápio</h2>
+  <div class="tabs" id="tabs"></div>
+  <div class="grid" id="g"></div>
+</div></section>
+
+<footer><div class="w">Brasa 77 Burger · Marca, bairros e preços fictícios, criados para demonstração. Nenhum pedido é enviado. Fotos: Pexels.</div></footer>
+
+<aside id="cart" aria-label="Seu pedido"><header><h3 style="font-size:1.6rem">Seu pedido</h3><button id="x" aria-label="Fechar pedido">×</button></header>
+  <div class="items" id="items"></div>
+  <div class="sum">
+    <select id="bairro" aria-label="Bairro de entrega"><option value="">Escolha o bairro</option><option value="5">Centro · R$ 5</option><option value="7">Vila Nova · R$ 7</option><option value="9">Jardim das Flores · R$ 9</option><option value="0">Retirar no balcão · grátis</option></select>
+    <div class="ln"><span>Itens</span><span id="sb">R$ 0,00</span></div>
+    <div class="ln"><span>Entrega</span><span id="fe">–</span></div>
+    <div class="ln t"><span>Total</span><span id="tt">R$ 0,00</span></div>
+    <button class="add" id="fin" style="min-height:50px">Mandar pedido no WhatsApp</button>
+    <div class="note" id="nt" hidden></div>
+  </div>
+</aside>
+
+<script>
+{
+const M={
+ Burgers:[
+  {n:'Clássico 77',d:'Blend 160 g, queijo prato, alface, tomate e maionese da casa',p:34,im:'burg-hero',ex:['Bacon +6','Cheddar +5','Ovo +4']},
+  {n:'Bacon Brasa',d:'Blend 160 g, bacon crocante, cheddar e molho barbecue',p:39,im:'burg-bacon',ex:['Dobro de carne +14','Cebola caramelizada +4']},
+  {n:'Gergelim Duplo',d:'Dois smash de 90 g, queijo derretido e picles',p:42,im:'burg-classico',ex:['Bacon +6','Molho picante +2']}
+ ],
+ Acompanhamentos:[
+  {n:'Porção mista',d:'Batata rústica com páprica e anéis de cebola, 400 g',p:29,im:'burg-porcao',ex:['Cheddar e bacon +8','Molho da casa +3']}
+ ]
+};
+let tab='Burgers';const cart=[];
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const $=id=>document.getElementById(id);
+const exV=s=>+s.split('+')[1];
+const drawTabs=()=>$('tabs').innerHTML=Object.keys(M).map(k=>`<button aria-pressed="${k===tab}">${k}</button>`).join('');
+const draw=()=>{$('g').innerHTML=M[tab].map((p,i)=>`<article class="it"><img src="../img/${p.im}.jpg" alt="${p.n}" loading="lazy"><div class="b"><h3>${p.n}</h3><small>${p.d}</small><div class="ex">${p.ex.map((e,j)=>`<label><input type="checkbox" data-i="${i}" data-j="${j}">${e.replace('+','+ R$ ')}</label>`).join('')}</div><div class="row"><span class="pr">${brl(p.p)}</span><button class="add" data-i="${i}">Adicionar</button></div></div></article>`).join('')};
+const open=()=>{$('cart').classList.add('on')};
+const sum=()=>{const s=cart.reduce((a,c)=>a+c.v,0),b=$('bairro').value,f=b===''?0:+b;$('cb').textContent=`Pedido (${cart.length})`;$('items').innerHTML=cart.length?cart.map((c,k)=>`<div class="ci"><div><b>${c.n}</b><small>${c.x.join(', ')||'Sem adicionais'}</small><button data-k="${k}">Remover</button></div><span>${brl(c.v)}</span></div>`).join(''):'<p style="color:#a59d93">Seu pedido está vazio.</p>';$('sb').textContent=brl(s);$('fe').textContent=b===''?'–':f?brl(f):'Grátis';$('tt').textContent=brl(s+f)};
+$('tabs').addEventListener('click',e=>{if(e.target.matches('button')){tab=e.target.textContent;drawTabs();draw()}});
+$('g').addEventListener('click',e=>{const b=e.target.closest('button.add');if(!b)return;const i=+b.dataset.i,p=M[tab][i];const x=[...$('g').querySelectorAll(`input[data-i="${i}"]:checked`)].map(c=>p.ex[+c.dataset.j]);cart.push({n:p.n,x:x.map(s=>s.split(' +')[0]),v:p.p+x.reduce((a,s)=>a+exV(s),0)});sum();open()});
+$('items').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cart.splice(+b.dataset.k,1);sum()});
+$('bairro').addEventListener('change',sum);
+$('cb').addEventListener('click',open);$('x').addEventListener('click',()=>$('cart').classList.remove('on'));
+$('fin').addEventListener('click',()=>{const n=$('nt');n.hidden=false;if(!cart.length){n.textContent='Adicione pelo menos um item.';return}if($('bairro').value===''){n.textContent='Escolha o bairro ou a retirada no balcão.';return}const bs=$('bairro');n.textContent=`Mensagem que a hamburgueria receberia:\n\n${cart.map(c=>`• ${c.n}${c.x.length?' ('+c.x.join(', ')+')':''}`).join('\n')}\n${bs.options[bs.selectedIndex].text}\nTotal: ${$('tt').textContent}\n\nNeste exemplo, nada foi enviado.`});
+drawTabs();draw();sum();
+}
+</script>
+</body>
+</html>
